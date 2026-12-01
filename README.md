@@ -6,7 +6,7 @@ A fast, offline-first **hybrid-athlete gym tracker** — log strength work and c
 
 ## Features
 
-- **Day-by-day logging** — sets, weight, reps, RIR for lifts; duration / speed / elevation for cardio
+- **Day-by-day logging** — sets, weight, reps, RIR for lifts; duration / speed / elevation / avg HR for cardio
 - **Per-exercise references** — last session + PRs surfaced inline as you log
 - **Quick-picks that learn** — every weight and rep count you've logged for a lift becomes a one-tap button for that lift, so odd counts (9, 11, 13…) don't need retyping
 - **Custom exercises** and reorderable exercise lists
