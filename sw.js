@@ -1,4 +1,4 @@
-const CACHE = 'ironlog-v31';
+const CACHE = 'ironlog-v32';
 // Same-origin app shell — cached atomically on install (all must succeed).
 const CORE = [
   './',
@@ -7,7 +7,8 @@ const CORE = [
   './icon-192.png',
   './icon-512.png',
   './icon-180.png',
-  './icon-maskable.png'
+  './icon-maskable.png',
+  './favicon-32.png'
 ];
 
 self.addEventListener('install', e => {

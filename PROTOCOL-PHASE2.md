@@ -34,7 +34,7 @@ Phase 2 keeps the 3+3 shape: three lifts and three cardio sessions a week, each 
 
 **Lower:** goblet squat hold · box/squat jumps 2 × 3–5 · Smith deadlift 2 × 5–6 @ RPE 7–8 · Smith squat 2 × 5–8 (move to 210–215) · Bulgarian split squat 1–2 × 8–12 (log the weight per hand) · seated leg curl 2 × 8–12 · leg press calf press 2 × 12–15 · Pallof press *(bonus)*.
 
-**Upper A:** shoulder prehab · pull-ups HEAVY 3 × 4–6 (+25–30 lb, 2 RIR) · Smith incline 3 × 6–8 · seated cable row 2 × 8–12 · cable lateral raise 2 × 12–20 · incline DB curl + rope pushdown superset 1 × 10–15 each (2nd set if time) · cable fly *(bonus)* · dead hang.
+**Upper A:** shoulder prehab · pull-ups HEAVY 3 × 4–6 (+25–30 lb, 2 RIR) · Smith incline 3 × 6–8 · seated cable row 2 × 10–12 · cable lateral raise 2 × 12–20 · incline DB curl + rope pushdown superset 1 × 10–15 each (2nd set if time) · cable fly *(bonus)* · dead hang.
 
 **Upper B:** shoulder prehab · pull-ups VOLUME 3 × 8–10 (bodyweight, 1 RIR) · Smith incline 2 × 8–12 · Smith good morning 2 × 8–12 · seated cable row 2 × 10–12 · leg press 2 × 8–12 · leg press calf press 2 × 12–15 · face pulls 1–2 × 12–20 + cable lateral raise 1 × 12–20 (superset) · farmer's walk 2 × 40 m (140 → 150 lb) · dips, hammer curl, OH rope extension *(bonus)*.
 
