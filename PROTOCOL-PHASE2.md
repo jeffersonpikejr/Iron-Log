@@ -15,6 +15,7 @@ Phase 2 keeps the 3+3 shape: three lifts and three cardio sessions a week, each 
 | Zone 2 is set at 30–40 min, and you log average HR | This matches what actually gets done. The HR reading checks that an incline walk is really Zone 2. |
 | Lower goes first in the rotation | Lower was the session most often dropped (8 of 14 weeks). On a 2-lift week, do Lower + Upper B. |
 | Cardio sessions log average HR | Cardio after Sep 23 was done but not logged, so the review couldn't use it. |
+| Side delts, calves and arms get required sets | A muscle audit found side delts at 0 sets on a 2-lift week, calves at 2 sets a week, and arms only in bonus work. Fix: a lateral raise set on Upper B (superset with face pulls), 2 calf press sets after leg press, and 1 required curl + pushdown superset on Upper A. About 6 min total. |
 | Cable lateral raise and cable fly specs are spelled out | Lateral raise: single-arm, pulley at the lowest notch, D-handle, cable runs behind the body. Fly: standing, both pulleys at shoulder height. |
 
 ## The week
@@ -33,9 +34,9 @@ Phase 2 keeps the 3+3 shape: three lifts and three cardio sessions a week, each 
 
 **Lower:** goblet squat hold · box/squat jumps 2 × 3–5 · Smith deadlift 2 × 5–6 @ RPE 7–8 · Smith squat 2 × 5–8 (move to 210–215) · Bulgarian split squat 1–2 × 8–12 (log the weight per hand) · seated leg curl 2 × 8–12 · leg press calf press 2 × 12–15 · Pallof press *(bonus)*.
 
-**Upper A:** shoulder prehab · pull-ups HEAVY 3 × 4–6 (+25–30 lb, 2 RIR) · Smith incline 3 × 6–8 · seated cable row 2 × 8–12 · cable lateral raise 2 × 12–20 · cable fly, incline DB curl, rope pushdown *(bonus)* · dead hang.
+**Upper A:** shoulder prehab · pull-ups HEAVY 3 × 4–6 (+25–30 lb, 2 RIR) · Smith incline 3 × 6–8 · seated cable row 2 × 8–12 · cable lateral raise 2 × 12–20 · incline DB curl + rope pushdown superset 1 × 10–15 each (2nd set if time) · cable fly *(bonus)* · dead hang.
 
-**Upper B:** shoulder prehab · pull-ups VOLUME 3 × 8–10 (bodyweight, 1 RIR) · Smith incline 2 × 8–12 · Smith good morning 2 × 8–12 · seated cable row 2 × 10–12 · leg press 2 × 8–12 · face pulls 1–2 × 12–20 · farmer's walk 2 × 40 m (140 → 150 lb) · dips, hammer curl, OH rope extension *(bonus)*.
+**Upper B:** shoulder prehab · pull-ups VOLUME 3 × 8–10 (bodyweight, 1 RIR) · Smith incline 2 × 8–12 · Smith good morning 2 × 8–12 · seated cable row 2 × 10–12 · leg press 2 × 8–12 · leg press calf press 2 × 12–15 · face pulls 1–2 × 12–20 + cable lateral raise 1 × 12–20 (superset) · farmer's walk 2 × 40 m (140 → 150 lb) · dips, hammer curl, OH rope extension *(bonus)*.
 
 **Zone 2:** 30–40 min at roughly 60–70% of HRmax. If the logged average HR reads low, raise the incline to 8–10% or switch to the bike or a jog.
 
