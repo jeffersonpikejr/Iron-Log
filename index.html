@@ -90,6 +90,7 @@ textarea.inp{font:14px -apple-system,sans-serif;resize:vertical}
 .data-panel{margin:0 14px 10px;padding:14px;background:var(--card);border-radius:12px;border:1px solid var(--border)}
 .data-btn{flex:1;background:#141428;border:1px solid #2a2a4a;color:var(--accent);padding:10px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer}
 .remove-btn{margin-top:10px;width:100%;background:none;border:1px solid #331a1a;color:var(--red);font-size:12px;padding:8px;border-radius:8px;cursor:pointer}
+.backup-nudge{width:100%;padding:9px;margin-bottom:8px;border-radius:10px;cursor:pointer;font-size:12px;font-weight:600;border:1px solid #f59e0b55;background:#f59e0b12;color:var(--amber)}
 .cardio-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
 .cardio-field{display:flex;flex-direction:column;gap:4px}
 .cardio-field label{font:700 9px sans-serif;color:var(--dim);letter-spacing:1px}
@@ -130,7 +131,7 @@ textarea.inp{font:14px -apple-system,sans-serif;resize:vertical}
 <body>
 <div id="app"></div>
 <script>
-const APP_VERSION='v32'; // shown in the header + settings panel. Keep in sync with CACHE in sw.js.
+const APP_VERSION='v33'; // shown in the header + settings panel. Keep in sync with CACHE in sw.js.
 const DEFAULT_WORKOUTS = {
   "Day 1 - Zone 2 + Arms/Delts": {
     color:"#2563eb",icon:"🫁",exercises:[
@@ -283,6 +284,8 @@ const CUES={
 // ─── STORAGE ───
 const LS={get(k,d){try{const v=localStorage.getItem('ironlog-'+k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem('ironlog-'+k,JSON.stringify(v));return true}catch(err){console.warn('LS write failed',err);return false}}};
 let history=LS.get('history',{});
+// Ask the browser to treat this origin's storage as persistent (not evictable under storage pressure). Best-effort.
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch{}
 let customExercises=LS.get('customs',[]);
 let weightMemory=LS.get('weights',{});
 let exerciseOrder=LS.get('order',{}); // {dayName: [exName1, exName2, ...]}
@@ -1195,6 +1198,14 @@ function renderHome(app){
 
   const scroll=h('div',{class:'scroll'}),list=h('div',{style:{padding:'0 14px'}});
   const rec=isRecovery();
+  // Backup safety net (v33). Browser storage is per-app-container: on iPhone, deleting the home-screen app (or
+  // clearing site data) erases the log with no recovery, so nudge a JSON export weekly and flag an empty device.
+  const _hasHist=Object.keys(history).some(d=>Object.keys(history[d]||{}).some(k=>k[0]!=='_'));
+  const _lb=LS.get('lastBackup',0),_lbDays=_lb?Math.floor((Date.now()-_lb)/864e5):null;
+  if(_hasHist&&(_lbDays===null||_lbDays>=7))list.appendChild(h('button',{class:'backup-nudge',onClick:exportJson},
+    '💾 '+(_lbDays===null?'No backup yet':'Last backup '+_lbDays+' days ago')+' · tap to export one'));
+  else if(!_hasHist)list.appendChild(h('button',{class:'backup-nudge',onClick:importJson},
+    '📥 No training history on this device · tap to import a backup'));
   list.appendChild(h('button',{onClick:toggleRecovery,
     style:{width:'100%',display:'flex',alignItems:'center',justifyContent:'center',gap:'8px',padding:'9px',marginBottom:'8px',
       borderRadius:'10px',cursor:'pointer',fontSize:'12px',fontWeight:600,
@@ -1684,7 +1695,7 @@ function renderWorkoutEditor(app){
 
 // ─── EXPORT / IMPORT ───
 function exportJson(){const d=JSON.stringify({history,customExercises,weightMemory,exerciseOrder,programs,exportedAt:new Date().toISOString()},null,2);
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([d],{type:'application/json'}));a.download='ironlog-'+dk()+'.json';a.click();toast('Exported!')}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([d],{type:'application/json'}));a.download='ironlog-'+dk()+'.json';a.click();LS.set('lastBackup',Date.now());toast('Exported!');render()}
 function importJson(){const inp=document.createElement('input');inp.type='file';inp.accept='.json';
   inp.onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
     r.onload=ev=>{try{const d=JSON.parse(ev.target.result);
@@ -1738,7 +1749,7 @@ async function exportXlsx(){
       if(!pm[ex]||e>pm[ex].e||(e===pm[ex].e&&reps>pm[ex].reps))pm[ex]={w,r:s.reps||'',d,e,reps}})})});
   Object.keys(pm).sort().forEach(ex=>pr.push([ex,pm[ex].w,pm[ex].r,pm[ex].d,Math.round(pm[ex].e*10)/10,(MUSCLE_MAP[ex]||[]).join(', ')]));
   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(pr),'PRs');
-  XLSX.writeFile(wb,'IronLog-'+dk()+'.xlsx');toast('Excel exported!')}
+  XLSX.writeFile(wb,'IronLog-'+dk()+'.xlsx');LS.set('lastBackup',Date.now());toast('Excel exported!');render()}
 
 render();
 if('serviceWorker' in navigator){
