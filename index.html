@@ -130,7 +130,7 @@ textarea.inp{font:14px -apple-system,sans-serif;resize:vertical}
 <body>
 <div id="app"></div>
 <script>
-const APP_VERSION='v31'; // shown in the header + settings panel. Keep in sync with CACHE in sw.js.
+const APP_VERSION='v32'; // shown in the header + settings panel. Keep in sync with CACHE in sw.js.
 const DEFAULT_WORKOUTS = {
   "Day 1 - Zone 2 + Arms/Delts": {
     color:"#2563eb",icon:"🫁",exercises:[
@@ -405,7 +405,7 @@ const PLAN3x3_PROGRAM={name:'VO₂Max 30–45 (3+3)',
       {name:'Smith Machine Incline Press',rx:'2 × 6–8 | 1–2 RIR',type:'strength',sets:2},
       {name:'Seated DB Overhead Press',rx:'2 × 8–10 | 1–2 RIR · neutral grip, pain-free ROM (landmine press if provocative)',type:'strength',sets:2},
       {name:'Pull-Ups',rx:"2 × 6–10 | 1–2 RIR (straight or neutral grip — whichever's comfortable)",type:'strength',sets:2},
-      {name:'Seated Cable Row',rx:'2 × 6–10 | 1–2 RIR',type:'strength',sets:2},
+      {name:'Seated Cable Row',rx:'2 × 10–12 | 1–2 RIR',type:'strength',sets:2},
       {name:'Cable Lateral Raise',rx:'1–2 × 12–15 | 0–2 RIR · 2nd set if time',type:'strength',sets:1},
       {name:'Cable Fly',rx:'1–2 × 10–20 | 1–2 RIR · bonus round',type:'strength',sets:1,bonus:true},
       {name:'Incline DB Curl',rx:'1–2 × 10–15 | 1–2 RIR · bonus round',type:'strength',sets:1,bonus:true},
@@ -429,7 +429,7 @@ const PLAN3x3_PROGRAM={name:'VO₂Max 30–45 (3+3)',
       {name:'Pull-Ups',rx:"2 × 6–10 | 1–2 RIR (straight or neutral grip — whichever's comfortable)",type:'strength',sets:2},
       {name:'Smith Machine Incline Press',rx:'2 × 6–10 | 1–2 RIR (covers shoulders)',type:'strength',sets:2},
       {name:'Smith Machine Good Morning',rx:'1–2 × 8–12 | 3 → 1–2 RIR · 2–3s descent · never to failure (Smith RDL if awkward)',type:'strength',sets:1},
-      {name:'Seated Cable Row',rx:'2 × 8–12 | 1–2 RIR',type:'strength',sets:2},
+      {name:'Seated Cable Row',rx:'2 × 10–12 | 1–2 RIR',type:'strength',sets:2},
       {name:'Leg Press',rx:'2 × 8–12 | 1–2 RIR (secondary legs)',type:'strength',sets:2},
       {name:'Face Pulls',rx:'1–2 × 12–20 | 1–2 RIR · 2nd set if time',type:'strength',sets:1},
       {name:"Farmer's Walk",rx:'2 × 30–40m heavy carry · brace + grip',type:'strength',sets:2},
@@ -781,7 +781,7 @@ const PHASE2_PROGRAM={name:'3+3 Phase 2',
       {name:'Shoulder Prehab',rx:'band ER ×12–15 · wall slide ×8–10 · scap ×5–8 (~3 min)',type:'mobility',sets:1},
       {name:'Pull-Ups',rx:'HEAVY · 3 × 4–6 | 2 RIR · +25–30 lb (≈215–220 total) · never to failure',type:'strength',sets:3},
       {name:'Smith Machine Incline Press',rx:'3 × 6–8 | 1–2 RIR · covers chest + front delts (no OHP)',type:'strength',sets:3},
-      {name:'Seated Cable Row',rx:'2 × 8–12 | 1–2 RIR',type:'strength',sets:2},
+      {name:'Seated Cable Row',rx:'2 × 10–12 | 1–2 RIR',type:'strength',sets:2},
       {name:'Cable Lateral Raise',rx:'2 × 12–20 | 0–2 RIR · single-arm · pulley at LOWEST notch · D-handle · cable runs behind the body',type:'strength',sets:2},
       {name:'Cable Fly',rx:'1–2 × 12–20 | 1–2 RIR · standing mid-height fly · both pulleys at SHOULDER height · bonus',type:'strength',sets:1,bonus:true},
       {name:'Incline DB Curl',rx:'1 × 10–15 | 1–2 RIR · superset with pushdown · 2nd set if time',type:'strength',sets:1},
@@ -818,6 +818,15 @@ if(!programs._phase2seeded){
     if(!programs.order.includes(PHASE2_ID))programs.order.push(PHASE2_ID);
     programs.active=PHASE2_ID;PROGRAM=programs.list[PHASE2_ID].days;}
   programs._phase2seeded=true;save();
+}
+// v32: seated cable row → 10–12 reps on every 3+3 day (6–8 felt too low for a cable row). Updates already-seeded
+// copies; leaves a hand-edited rx alone. Once.
+if(!programs._rowReps1012){
+  const OLD=['2 × 6–10 | 1–2 RIR','2 × 8–12 | 1–2 RIR','2 × 10–12 | 1–2 RIR'];
+  [PLAN3x3_ID,PHASE2_ID].forEach(id=>{const p=programs.list[id];if(!p||!p.days)return;
+    Object.values(p.days).forEach(d=>{(d&&Array.isArray(d.exercises)?d.exercises:[]).forEach(e=>{
+      if(e.name==='Seated Cable Row'&&OLD.includes(e.rx))e.rx='2 × 10–12 | 1–2 RIR'})})});
+  programs._rowReps1012=true;save();
 }
 
 // ─── STATE ───
