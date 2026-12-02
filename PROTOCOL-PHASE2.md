@@ -1,56 +1,63 @@
-# The 3+3 Protocol · Phase 2
+# The 3+3 Protocol · Phase 2.1
 
-*Iron Log · training reference · v31*
+*Iron Log · training reference · v34*
 
-Phase 2 keeps the 3+3 shape: three lifts and three cardio sessions a week, each 45 minutes or less. The changes come from the Aug–Nov block review and Jefferson's feedback. Phase 1 ([PROTOCOL.md](PROTOCOL.md)) stays in the app's program switcher, unchanged.
+Phase 2.1 keeps the 3+3 shape: three lifts and three cardio sessions a week, each 45 minutes or less. Phase 2 (v31–v33) came from the Aug–Nov block review. Phase 2.1 (v34, Dec 2 2026) adds changes from an outside review that Jefferson accepted. Phase 1 ([PROTOCOL.md](PROTOCOL.md)) stays in the app's program switcher, unchanged.
 
-## What changed and why
+## What changed in 2.1
 
 | Change | Why |
 |---|---|
-| Upper A drops the seated DB overhead press | The 3-set Smith incline already loads the front delts. Side delts now get 2 required cable lateral raise sets instead. |
-| Pull-ups split into a heavy day and a volume day | Pull-ups were stalled at 210 × 7/7/5-7 for 5 sessions, with set 3 taken to failure. Upper A is now heavy (3 × 4–6, +25–30 lb, 2 RIR). Upper B is now volume (3 × 8–10 at bodyweight, 1 RIR). |
-| Hex-bar deadlift becomes the Smith machine deadlift | The gym removed the trap bar. Past "Hex-Bar Deadlift" logs are relabelled, so the progression sits on one line. |
-| The 38-min 4×4 becomes a 25-min interval ramp | The 4×4 was the session most often skipped. The new ramp runs 1-min reps, then 2-min reps, then the full 4×4 in Peak. It comes with a pace rule and a fallback for skipped days. |
-| Zone 2 is set at 30–40 min, and you log average HR | This matches what actually gets done. The HR reading checks that an incline walk is really Zone 2. |
-| Lower goes first in the rotation | Lower was the session most often dropped (8 of 14 weeks). On a 2-lift week, do Lower + Upper B. |
-| Cardio sessions log average HR | Cardio after Sep 23 was done but not logged, so the review couldn't use it. |
-| Side delts, calves and arms get required sets | A muscle audit found side delts at 0 sets on a 2-lift week, calves at 2 sets a week, and arms only in bonus work. Fix: a lateral raise set on Upper B (superset with face pulls), 2 calf press sets after leg press, and 1 required curl + pushdown superset on Upper A. About 6 min total. |
-| Cable lateral raise and cable fly specs are spelled out | Lateral raise: single-arm, pulley at the lowest notch, D-handle, cable runs behind the body. Fly: standing, both pulleys at shoulder height. |
+| Upper B opens with a Smith flat press (3 × 8–12), and cable fly is required on both upper days | Chest was at 5 hard sets a week. It is now 10. |
+| Good morning, farmer's walk, calf press and hammer curl are bonus on Upper B | Upper B was the longest session. It is now about 14 required sets. |
+| Pull-ups progress by total reps across 3 sets | Heavy: 15 → 18 total at 215, then +5 lb. Volume: 24 → 30 total at bodyweight, then +2.5–5 lb. Rest 3–4 min (heavy) and 2–3 min (volume). |
+| Two distinct rows | Upper A: Seated Cable Row, a lat row (neutral V-handle, elbows tight, pull to the waist). Upper B: Wide-Grip Cable Row, an upper-back row (wide bar, elbows ~45°, pull to upper abs). |
+| Full-body session for 2-lift weeks | Squat, deadlift, incline, heavy pull-ups, leg curl, calf press. Use it with Upper B when only two lifts will happen. |
+| The interval ramp moves faster | 1 → 2 → 3-min reps in Establish, 4-min reps in week 5, the full 4×4 from week 6. A skipped week repeats instead of advancing. |
+| Saturday alternates threshold and Zone 2 | Week by week. The exact weeks are shown per phase in the app. |
+| Bodyweight field on each session | Pull-up load is total system weight, so bodyweight keeps it honest. It is exported as a column. |
 
 ## The week
 
 | Day | Session | Type |
 |----:|---------|------|
 | 1 | Lower | Lift |
-| 2 | Zone 2 | Easy cardio |
-| 3 | Upper A (heavy pull) | Lift |
+| 2 | Zone 2 (35–40 min) | Easy cardio |
+| 3 | Upper A (heavy pull, lat row) | Lift |
 | 4 | Intervals | Hard cardio |
-| 5 | Upper B (volume pull) | Lift |
-| 6 | Threshold **or** Endurance | Cardio |
+| 5 | Upper B (chest first, volume pull, upper-back row) | Lift |
+| 6 | Threshold **or** Endurance (alternating) | Cardio |
 | 7 | Rest | Recover |
+| X | Full Body (2-lift weeks only) | Lift |
 
 ## Sessions
 
-**Lower:** goblet squat hold · box/squat jumps 2 × 3–5 · Smith deadlift 2 × 5–6 @ RPE 7–8 · Smith squat 2 × 5–8 (move to 210–215) · Bulgarian split squat 1–2 × 8–12 (log the weight per hand) · seated leg curl 2 × 8–12 · leg press calf press 2 × 12–15 · Pallof press *(bonus)*.
+**Lower:** goblet squat hold · box/squat jumps 2 × 3–5 · Smith deadlift 2 × 5–6 @ RPE 7–8 · Smith squat 2 × 5–8 · Bulgarian split squat 1–2 × 8–12 (log the weight per hand) · seated leg curl 2 × 8–12 · leg press calf press 2 × 12–15 · Pallof press *(bonus)*.
 
-**Upper A:** shoulder prehab · pull-ups HEAVY 3 × 4–6 (+25–30 lb, 2 RIR) · Smith incline 3 × 6–8 · seated cable row 2 × 10–12 · cable lateral raise 2 × 12–20 · incline DB curl + rope pushdown superset 1 × 10–15 each (2nd set if time) · cable fly *(bonus)* · dead hang.
+**Upper A:** shoulder prehab · pull-ups HEAVY 3 × 4–6 @ 215 total (2 RIR, 15 → 18 total reps) · Smith incline 3 × 6–8 · seated cable row (lat) 2 × 10–12 · cable fly 2 × 12–20 ⇄ cable lateral raise 2 × 12–20 · incline DB curl ⇄ rope pushdown 1 × 10–15 · dead hang *(bonus)*.
 
-**Upper B:** shoulder prehab · pull-ups VOLUME 3 × 8–10 (bodyweight, 1 RIR) · Smith incline 2 × 8–12 · Smith good morning 2 × 8–12 · seated cable row 2 × 10–12 · leg press 2 × 8–12 · leg press calf press 2 × 12–15 · face pulls 1–2 × 12–20 + cable lateral raise 1 × 12–20 (superset) · farmer's walk 2 × 40 m (140 → 150 lb) · dips, hammer curl, OH rope extension *(bonus)*.
+**Upper B:** shoulder prehab · Smith flat press 3 × 8–12 · pull-ups VOLUME 3 × 8–10 at BW (24 → 30 total reps) · wide-grip cable row 2 × 10–15 · cable fly 2 × 12–20 · leg press 2 × 8–12 · face pulls 1 × 15–20 ⇄ lateral raise 1 × 12–20 · calf press, good morning, farmer's walk, hammer curl *(bonus)*.
 
-**Zone 2:** 30–40 min at roughly 60–70% of HRmax. If the logged average HR reads low, raise the incline to 8–10% or switch to the bike or a jog.
-
-**Intervals:** see the phase table below. **Pace rule:** when every rep lands at RPE 9 or lower, add 0.2 mph next session (or 1% grade once you reach 9.0 mph). **Skipping?** Do Zone 2 and finish with 6 × 20 s strides.
-
-**Saturday:** Threshold (20–25 min @ RPE 7–8) or Endurance (40–45 min easy Zone 2), unchanged from Phase 1.
+**Full Body (2-lift week):** Smith squat 2 × 5–8 · Smith deadlift 2 × 5–6 · Smith incline 2 × 6–8 · pull-ups heavy 2 × 4–6 · seated leg curl 2 × 8–12 · calf press 2 × 12–15.
 
 ## Phases
 
-| Phase | Weeks | Lift volume | Intervals | Note |
+| Phase | Weeks | Lift volume | Intervals | Saturday |
 |---|:-:|:-:|---|---|
-| Establish | 1–3 | 100% | 6 × 1 min / 1 min | Re-establish loads, ~2 RIR |
-| Deload | 4 | ≈50% | 4 × 1 min | Run it as written: a half week, not a zero week |
-| Build | 5–7 | 100% | 5 × 2 min / 2 min | Double progression; threshold every Saturday |
-| Deload | 8 | ≈50% | 3 × 2 min | Schedule it on a travel or holiday week |
-| Peak | 9–11 | 100% | 4 × 4 min / 3 min | Last main-lift set ~1 RIR, no failed reps |
-| Test | 12 | ≈50% | 2 × 4 min early | Retest pull-up reps at 210 lb, threshold pace (vs 8.3 mph in Aug), Apple VO₂max (vs 53.3) |
+| Establish | 1–3 | 100% | Wk1 6 × 1/1 · Wk2 5 × 2/2 · Wk3 4 × 3/2 | Z2 · threshold 2 × 10 · Z2 |
+| Deload | 4 | ≈50% | 3 × 2/2 | 30 min easy |
+| Build | 5–7 | 100% | Wk5 3 × 4/3 · Wk6–7 4 × 4/3 | threshold · Z2 · threshold |
+| Deload | 8 | ≈50% | 3 × 2/2 | 30 min easy |
+| Peak | 9–11 | 100% | 4 × 4/3 | threshold · Z2 · threshold |
+| Test | 12 | ≈50% | 2 × 4 early | Threshold retest 20 min |
+
+**Pace rule:** add 0.1–0.2 mph when every rep holds pace and the last stays at RPE 8–9 (or add 1% grade). **Skipped a week?** Repeat it.
+
+## Weekly hard sets (required work)
+
+| Muscle | 3-lift week | 2-lift week (Full Body + Upper B) |
+|---|:-:|:-:|
+| Chest | 10 | 7 |
+| Back | 10 | 7 |
+| Side delts | 3 | 1 |
+| Arms (direct) | 2 | 0 |

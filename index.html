@@ -131,7 +131,7 @@ textarea.inp{font:14px -apple-system,sans-serif;resize:vertical}
 <body>
 <div id="app"></div>
 <script>
-const APP_VERSION='v33'; // shown in the header + settings panel. Keep in sync with CACHE in sw.js.
+const APP_VERSION='v34'; // shown in the header + settings panel. Keep in sync with CACHE in sw.js.
 const DEFAULT_WORKOUTS = {
   "Day 1 - Zone 2 + Arms/Delts": {
     color:"#2563eb",icon:"🫁",exercises:[
@@ -188,7 +188,7 @@ const DEFAULT_WORKOUTS = {
 };
 // Old defaults + common extras (all available via + Add Exercise)
 const COMMON_EXTRAS=["Seated Cable Row","Wide-Grip Cable Pulldown","Kneeling Cable Lat Pulldown","Cable Shrugs","Chest-Supported Row","Lat Pulldown","DB Shrugs","Landmine Press","Face Pulls","Cable Crossover","Hammer Curl","Preacher Curl","Barbell Curl","Skull Crushers","Dips","Close-Grip Bench","Arnold Press","Seated DB Overhead Press","DB Lateral Raise","Upright Row","Cable Fly","Parallel-Bar Dips","Barbell Row","T-Bar Row","Pendlay Row","Front Squat","Hack Squat","Leg Press","Hip Thrust","Bulgarian Split Squat","Sumo Deadlift","Conventional Deadlift","Smith Machine Deadlift","Good Morning","Smith Machine Good Morning","Box / Squat Jumps","Glute Ham Raise","Cable Crunch","Hanging Leg Raise","Ab Wheel","Farmer's Walk","Incline Walk","Stairmaster","Rowing Machine","Bike Sprint"];
-const MUSCLE_MAP={"Incline DB Press":["Chest"],"Machine Chest Press":["Chest"],"Cable Chest Press":["Chest"],"Landmine Press":["Chest","Delts"],"Low-Angle Cable Fly":["Chest"],"Cable Crossover":["Chest"],"Chest-Supported Row":["Back"],"Seated Cable Row":["Back"],"Single-Arm DB Row":["Back"],"Incline DB Row":["Back"],"DB Pullover":["Back","Chest"],"Neutral-Grip Pull-Ups":["Back"],"Lat Pulldown":["Back"],"Wide-Grip Cable Pulldown":["Back"],"Kneeling Cable Lat Pulldown":["Back"],"Barbell Row":["Back"],"T-Bar Row":["Back"],"Pendlay Row":["Back"],"Rear Delt Cable Fly":["Delts"],"Machine Lateral Raise":["Delts"],"DB Shrugs":["Traps"],"Cable Shrugs":["Traps"],"Face Pulls":["Delts"],"Arnold Press":["Delts"],"DB Lateral Raise":["Delts"],"Upright Row":["Delts"],"Rope Triceps Pushdown":["Arms"],"OH Rope Triceps Extension":["Arms"],"Incline DB Curl":["Arms"],"Skull Crushers":["Arms"],"Dips":["Arms","Chest"],"Close-Grip Bench":["Arms","Chest"],"Hammer Curl":["Arms"],"Preacher Curl":["Arms"],"Barbell Curl":["Arms"],"Safety Bar Squat":["Quads","Glutes"],"Walking Lunges":["Quads","Glutes"],"Seated Leg Extension":["Quads"],"Front Squat":["Quads"],"Hack Squat":["Quads"],"Leg Press":["Quads","Glutes"],"Bulgarian Split Squat":["Quads","Glutes"],"Romanian Deadlift":["Hamstrings","Glutes"],"Seated Leg Curl":["Hamstrings"],"Good Morning":["Hamstrings","Glutes"],"Glute Ham Raise":["Hamstrings"],"Hip Thrust":["Glutes"],"Standing Calf Raise":["Calves"],"Sumo Deadlift":["Glutes","Hamstrings"],"Conventional Deadlift":["Back","Hamstrings"],"Pallof Press":["Core"],"Cable Crunch":["Core"],"Hanging Leg Raise":["Core"],"Ab Wheel":["Core"],"45° Back Extension":["Hamstrings","Glutes"],"Seated Calf Raise":["Calves"],"Cable Hip Abduction":["Glutes"],"Farmer's Walk":["Traps","Core"],"Cable Lateral Raise":["Delts"],"Machine Shoulder Press":["Delts"],"Smith Machine Squat":["Quads","Glutes"],"Leg Press Calf Press":["Calves"],"Smith Machine Incline Press":["Chest","Delts"],"Pull-Ups":["Back"],"Seated DB Calf Raise":["Calves"],"Smith Machine Deadlift":["Glutes","Hamstrings","Quads"],"Seated DB Overhead Press":["Delts"],"Smith Machine Good Morning":["Hamstrings","Glutes"],"Parallel-Bar Dips":["Chest","Arms"],"Cable Fly":["Chest"]};
+const MUSCLE_MAP={"Incline DB Press":["Chest"],"Machine Chest Press":["Chest"],"Cable Chest Press":["Chest"],"Landmine Press":["Chest","Delts"],"Low-Angle Cable Fly":["Chest"],"Cable Crossover":["Chest"],"Chest-Supported Row":["Back"],"Seated Cable Row":["Back"],"Single-Arm DB Row":["Back"],"Incline DB Row":["Back"],"DB Pullover":["Back","Chest"],"Neutral-Grip Pull-Ups":["Back"],"Lat Pulldown":["Back"],"Wide-Grip Cable Pulldown":["Back"],"Kneeling Cable Lat Pulldown":["Back"],"Barbell Row":["Back"],"T-Bar Row":["Back"],"Pendlay Row":["Back"],"Rear Delt Cable Fly":["Delts"],"Machine Lateral Raise":["Delts"],"DB Shrugs":["Traps"],"Cable Shrugs":["Traps"],"Face Pulls":["Delts"],"Arnold Press":["Delts"],"DB Lateral Raise":["Delts"],"Upright Row":["Delts"],"Rope Triceps Pushdown":["Arms"],"OH Rope Triceps Extension":["Arms"],"Incline DB Curl":["Arms"],"Skull Crushers":["Arms"],"Dips":["Arms","Chest"],"Close-Grip Bench":["Arms","Chest"],"Hammer Curl":["Arms"],"Preacher Curl":["Arms"],"Barbell Curl":["Arms"],"Safety Bar Squat":["Quads","Glutes"],"Walking Lunges":["Quads","Glutes"],"Seated Leg Extension":["Quads"],"Front Squat":["Quads"],"Hack Squat":["Quads"],"Leg Press":["Quads","Glutes"],"Bulgarian Split Squat":["Quads","Glutes"],"Romanian Deadlift":["Hamstrings","Glutes"],"Seated Leg Curl":["Hamstrings"],"Good Morning":["Hamstrings","Glutes"],"Glute Ham Raise":["Hamstrings"],"Hip Thrust":["Glutes"],"Standing Calf Raise":["Calves"],"Sumo Deadlift":["Glutes","Hamstrings"],"Conventional Deadlift":["Back","Hamstrings"],"Pallof Press":["Core"],"Cable Crunch":["Core"],"Hanging Leg Raise":["Core"],"Ab Wheel":["Core"],"45° Back Extension":["Hamstrings","Glutes"],"Seated Calf Raise":["Calves"],"Cable Hip Abduction":["Glutes"],"Farmer's Walk":["Traps","Core"],"Cable Lateral Raise":["Delts"],"Machine Shoulder Press":["Delts"],"Smith Machine Squat":["Quads","Glutes"],"Leg Press Calf Press":["Calves"],"Smith Machine Incline Press":["Chest","Delts"],"Pull-Ups":["Back"],"Seated DB Calf Raise":["Calves"],"Smith Machine Deadlift":["Glutes","Hamstrings","Quads"],"Seated DB Overhead Press":["Delts"],"Smith Machine Good Morning":["Hamstrings","Glutes"],"Parallel-Bar Dips":["Chest","Arms"],"Cable Fly":["Chest"],"Smith Machine Flat Press":["Chest"],"Wide-Grip Cable Row":["Back"]};
 // Weekly set targets [min,max] per muscle. Every muscle MUSCLE_MAP can produce is listed here so
 // nothing logged is silently dropped from the rollup (Traps/Calves/Core were previously untracked).
 const VOL_TARGETS={Back:[12,14],Chest:[5,7],Delts:[5,7],Traps:[4,8],Arms:[5,7],Core:[6,12],Quads:[5,7],Hamstrings:[5,7],Glutes:[5,7],Calves:[6,10]};
@@ -258,8 +258,10 @@ const CUES={
   "Smith Machine Incline Press":{setup:"Bench ~30°, eyes just below the bar, feet planted, shoulder blades pinned down and back.",focus:"Touch high on the chest, elbows ~45° from the torso. Drive up and slightly back over the shoulders; keep the blades retracted throughout."},
   "Seated DB Overhead Press":{setup:"Back supported, neutral/semi-neutral grip, dumbbells at ear height. Ribs down — don't let the press arch the low back.",focus:"Press to lockout without shrugging first; feel the delts do the work. Stay in a pain-free ROM (switch to a landmine press if it's provocative)."},
   "Neutral-Grip Pull-Ups":{setup:"Full dead hang, then pack the shoulders down (un-shrug) before the first rep.",focus:"Lead with the elbows to the pockets and drive the chest toward the bar. Control the descent all the way back to a full hang."},
-  "Pull-Ups":{setup:"Dead hang, straight or neutral grip — whichever's comfortable. Pack the shoulders down before pulling.",focus:"Lead with the elbows, chest to the bar, no kipping. Lower under control to a full hang each rep."},
-  "Seated Cable Row":{setup:"Chest tall, a slight forward lean from the hips at the stretch, knees soft.",focus:"Row to the lower ribs and squeeze the shoulder blades together. Don't heave with the low back — the trunk stays quiet."},
+  "Pull-Ups":{setup:"Dead hang, same grip every session (straight or neutral). Pack the shoulders down before pulling. Log BODYWEIGHT at the top of the session; the weight field is total load (bodyweight + added).",focus:"Lead with the elbows, chin clearly over the bar, full hang at the bottom — no kipping; a momentum rep doesn't count. Track TOTAL reps across 3 sets; add load only when you hit the total. Rest 3–4 min on heavy days, 2–3 on volume days."},
+  "Seated Cable Row":{setup:"LAT ROW (Upper A). Neutral close-grip V-handle, chest tall, slight forward lean at the stretch, knees soft.",focus:"Drive the elbows back and DOWN, close to the ribs, finishing at the waist. Feel the lats, not the biceps; don't heave with the low back."},
+  "Wide-Grip Cable Row":{setup:"UPPER-BACK ROW (Upper B). Long straight bar, overhand grip just outside shoulder width, chest tall.",focus:"Pull to the upper abs / lower chest with the elbows flared ~45°. Squeeze the shoulder blades together and pause; rear delts + mid-traps, no shrug."},
+  "Smith Machine Flat Press":{setup:"Flat bench under the Smith; bar lines up over the lower chest at the bottom. Feet planted, shoulder blades pinned back and down, slight arch.",focus:"Lower to the mid/lower chest with elbows ~45–60° from the torso, then press up and slightly back. Keep the blades set; stop each rep with 1–2 left in the tank."},
   "Cable Lateral Raise":{setup:"Single-arm. Pulley at the LOWEST notch, D-handle. Stand side-on to the stack, working arm farthest from it, so the cable runs BEHIND your body; hold the frame with the free hand, slight forward lean, soft fixed elbow.",focus:"Lead with the elbow and raise to shoulder height. Feel the side delt, not the traps — no shrug, no swing."},
   "Face Pulls":{setup:"Rope at eye/forehead height, step back to load the cable, tall posture.",focus:"Pull to the forehead with thumbs rotating back and elbows high — rear delts and external rotators. Pause the squeeze at the end."},
   "Smith Machine Good Morning":{setup:"Bar on the traps, soft knees, feet hip-width, hard trunk brace before you start.",focus:"Hinge at the hips and push the glutes straight back, 2–3s descent. Feel the hamstring stretch; keep the spine neutral and never take it to failure."},
@@ -741,23 +743,39 @@ if(!programs._smithDeadliftMerge){renameSynonymsInPrograms();foldSynonyms(histor
 // Blocks carry their own rx map (block.rx), so these overrides never touch the Phase 1 program.
 const PHASE2_ID='3x3-phase2';
 const P2_Z2='30–40 min · Zone 2 ≈ 60–70% HRmax (log avg HR; if it reads low, raise incline to 8–10% or bike/jog) · log duration, speed, HR';
+// Phase 2.1 (v34): adopted from an external review, Dec 2. Changes vs Phase 2:
+//  • Chest 5 → 10 required sets/wk: Upper B leads with a flat Smith press; cable fly required on both upper days.
+//  • Upper B slimmed to ~14 required sets (good morning, farmer's walk, calf press, hammer curl → bonus).
+//  • Pull-ups progress by TOTAL reps across 3 sets (heavy 15 → 18 @ 215, volume 24 → 30 @ BW), 3–4 / 2–3 min rest.
+//  • Two distinct rows: Upper A = Seated Cable Row (neutral, lat-biased); Upper B = Wide-Grip Cable Row (upper back).
+//  • Full-body session for 2-lift weeks (keeps 7 chest / 7 back sets + legs).
+//  • Interval ramp reaches 4-min reps by week 5 and the full 4×4 by week 6; a skipped week repeats.
+//  • Saturday alternates threshold / Zone 2 week to week.
+//  • Bodyweight is logged per session (pull-up load = bodyweight + added).
 const P2_BLOCK_RX={
-  establish:{'VO2 Intervals':'8 min w-up · 6 × [1 min hard @ RPE 8–9 / 1 min easy] · 5 min cd (~25 min) · log rep speed + avg HR'},
-  deload1:{'VO2 Intervals':'8 min w-up · 4 × [1 min hard / 1 min easy] · cd (~20 min)','Threshold Run':'Deload → 30 min easy Zone 2 (skip threshold)','Zone 2 Endurance':'Deload → 30–40 min very easy Zone 2'},
-  build:{'VO2 Intervals':'8 min w-up · 5 × [2 min hard @ RPE 8–9 / 2 min easy] · 5 min cd (~32 min) · +0.2 mph when all reps ≤ RPE 9','Threshold Run':'8 min w-up · ~25 min @ RPE 7–8 · 5 min cd','Zone 2 Cardio':'35–40 min · Zone 2 · log avg HR'},
-  deload2:{'VO2 Intervals':'8 min w-up · 3 × [2 min hard / 2 min easy] · cd (~22 min)','Threshold Run':'Deload → 30 min easy Zone 2 (skip threshold)','Zone 2 Endurance':'Deload → 30–40 min very easy Zone 2'},
-  peak:{'VO2 Intervals':'7–8 min w-up · 4 × [4 min hard @ RPE 8–9 / 3 min easy] · cd (~38 min) · the full 4×4, crisp','Threshold Run':'8 min w-up · 25–30 min @ RPE 7–8 · 5 min cd','Zone 2 Cardio':'40 min · Zone 2 · log avg HR'},
-  test:{'VO2 Intervals':'2 × 4 min @ RPE 8–9 early in the week · then easy aerobic only','Threshold Run':'Test → 20 min @ RPE 7–8, compare pace to Aug (8.3 mph)','Zone 2 Cardio':'25–35 min very easy'},
+  establish:{'VO2 Intervals':'Wk 1: 6 × [1 min hard / 1 min easy] · Wk 2: 5 × [2 min / 2 min] · Wk 3: 4 × [3 min / 2 min] — RPE 8–9 · 8 min w-up, 5 min cd · skipped a week? repeat it, don\'t advance',
+    'Threshold Run':'Wk 2 only: 8 min w-up · 2 × 10 min @ RPE 7–8 (2 min easy between) · 5 min cd. Wk 1 & 3 → do Endurance instead',
+    'Zone 2 Endurance':'Wk 1 & 3: 40–45 min very easy Z2 (Wk 2 → Threshold instead) · log avg HR'},
+  deload1:{'VO2 Intervals':'Deload: 3 × [2 min hard / 2 min easy] · ~22 min','Threshold Run':'Deload → 30 min easy Zone 2 (skip threshold)','Zone 2 Endurance':'Deload → 30 min easy Zone 2'},
+  build:{'VO2 Intervals':'Wk 5: 3 × [4 min hard / 3 min easy] · Wk 6–7: 4 × [4 min / 3 min] (the 4×4, ~38 min) · RPE 8–9 · skipped a week? repeat it',
+    'Threshold Run':'Wk 5 & 7: 8 min w-up · 20–25 min @ RPE 7–8 · 5 min cd. Wk 6 → do Endurance instead',
+    'Zone 2 Endurance':'Wk 6: 40–45 min very easy Z2 (Wk 5 & 7 → Threshold instead) · log avg HR'},
+  deload2:{'VO2 Intervals':'Deload: 3 × [2 min hard / 2 min easy] · ~22 min','Threshold Run':'Deload → 30 min easy Zone 2 (skip threshold)','Zone 2 Endurance':'Deload → 30 min easy Zone 2'},
+  peak:{'VO2 Intervals':'4 × [4 min hard @ RPE 8–9 / 3 min easy] · 7–8 min w-up · cd (~38 min) · crisp, even pacing',
+    'Threshold Run':'Wk 9 & 11: 8 min w-up · 20–25 min @ RPE 7–8 · 5 min cd. Wk 10 → do Endurance instead',
+    'Zone 2 Endurance':'Wk 10: 40–45 min very easy Z2 (Wk 9 & 11 → Threshold instead) · log avg HR'},
+  test:{'VO2 Intervals':'2 × 4 min @ RPE 8–9 early in the week · then easy aerobic only','Threshold Run':'RETEST: 20 min @ RPE 7–8 — log speed + avg HR (Aug ref: 8.3 mph)','Zone 2 Cardio':'25–35 min very easy','Zone 2 Endurance':'30–40 min very easy Z2'},
 };
 const PHASE2_BLOCK_NOTES={
-  establish:'Re-establish loads · ~2 RIR · intervals = 6 × 1 min · Lower first; 2-lift week = Lower + Upper B',
-  deload1:'Run it as written: one working set · ~3–4 RIR · no bonus · keep the cardio (short) — a half week, not a zero week',
-  build:'Double progression: reps → load → RIR (~1–2 RIR) · intervals 5 × 2 min · +0.2 mph rule · threshold every Sat',
-  deload2:'One working set · ~3–4 RIR · no bonus · put this on a travel/holiday week',
-  peak:'Same volume as Build; last main-lift set ~1 RIR, no failed reps · back to the full 4×4',
-  test:'One crisp set · no bonus · retest: pull-up reps @ 210, threshold pace, Apple VO₂max vs 53.3 baseline',
+  establish:'Re-establish loads · ~2 RIR · intervals ramp 1 → 2 → 3 min · Sat: Z2 / threshold / Z2 · 2-lift week = Full Body + Upper B',
+  deload1:'One working set · ~3–4 RIR · no bonus · keep the cardio short — a half week, not a zero week (skip if wk 3 was already cut short)',
+  build:'Double progression (reps → load → RIR, ~1–2 RIR) · pull-ups by total reps · 3×4 then the 4×4 · Sat: threshold / Z2 / threshold',
+  deload2:'One working set · ~3–4 RIR · no bonus · put it on a travel/holiday week',
+  peak:'Same volume as Build; last main-lift set ~1 RIR, no failed reps · 4×4 every week · Sat: threshold / Z2 / threshold',
+  test:'One crisp set · no bonus · retest: pull-ups @ 210 total, threshold pace, e1RMs, Apple VO₂max vs 53.3',
 };
-const PHASE2_PROGRAM={name:'3+3 Phase 2',
+const P2_PREHAB={name:'Shoulder Prehab',rx:'band ER ×12–15 · wall slide ×8–10 · scap ×5–8 (~3 min)',type:'mobility',sets:1};
+const PHASE2_PROGRAM={name:'3+3 Phase 2.1',
   activeBlock:'establish',
   blocks:[
     {id:'establish',label:'Wk 1–3 · Establish',setMult:1,note:PHASE2_BLOCK_NOTES.establish,rx:P2_BLOCK_RX.establish},
@@ -767,51 +785,57 @@ const PHASE2_PROGRAM={name:'3+3 Phase 2',
     {id:'peak',label:'Wk 9–11 · Peak',setMult:1,note:PHASE2_BLOCK_NOTES.peak,rx:P2_BLOCK_RX.peak},
     {id:'test',label:'Wk 12 · Test',setMult:0.5,note:PHASE2_BLOCK_NOTES.test,rx:P2_BLOCK_RX.test},
   ],
-  dayOrder:['P2-1 - Lower','P2-2 - Zone 2','P2-3 - Upper A','P2-4 - Intervals','P2-5 - Upper B','P2-6 - Threshold','P2-6 - Endurance','P2-7 - Rest'],
+  dayOrder:['P2-1 - Lower','P2-2 - Zone 2','P2-3 - Upper A','P2-4 - Intervals','P2-5 - Upper B','P2-6 - Threshold','P2-6 - Endurance','P2-7 - Rest','P2-X - Full Body (2-lift wk)'],
   days:{
     'P2-1 - Lower':{color:'#7c3aed',icon:'🦵',exercises:[
       {name:'Goblet Squat Hold',rx:'1 × 30–45s deep hold (KB/DB) · non-fatiguing · hip + ankle mobility',type:'mobility',sets:1},
       {name:'Box / Squat Jumps',rx:'2 × 3–5 · full recovery · stop before quality drops (skip if under-recovered)',type:'strength',sets:2,skipRecovery:true},
-      {name:'Smith Machine Deadlift',rx:'2 × 5–6 | RPE 7–8 · bar over mid-foot · start ~245, +5 lb when both sets hit 6',type:'strength',sets:2},
-      {name:'Smith Machine Squat',rx:'2 × 5–8 | 1–2 RIR · move to 210–215 (205 × 8 done)',type:'strength',sets:2},
+      {name:'Smith Machine Deadlift',rx:'2 × 5–6 | RPE 7–8 · rest 2.5–3 min · bar over mid-foot · start ~245, +5 lb when both sets hit 6',type:'strength',sets:2},
+      {name:'Smith Machine Squat',rx:'2 × 5–8 | 1–2 RIR · rest 2.5–3 min · move to 210–215 (205 × 8 done)',type:'strength',sets:2},
       {name:'Bulgarian Split Squat',rx:'1–2 × 8–12/leg | 1–2 RIR · log the weight PER HAND · 2nd set if time',type:'strength',sets:1},
       {name:'Seated Leg Curl',rx:'2 × 8–12 | 0–2 RIR · add load (125 × 11 done)',type:'strength',sets:2},
       {name:'Leg Press Calf Press',rx:'2 × 12–15 · full stretch, pause both ends',type:'strength',sets:2},
       {name:'Pallof Press',rx:'1–2 × 10–12/side | bonus (band/cable)',type:'strength',sets:1,bonus:true}]},
     'P2-2 - Zone 2':{color:'#059669',icon:'🫁',exercises:[
-      {name:'Zone 2 Cardio',rx:P2_Z2,type:'cardio',sets:1}]},
+      {name:'Zone 2 Cardio',rx:'35–40 min · RPE 3–4, talk test · ≈ 65–75% HRmax · progress speed/grade at the same HR · log duration, speed, avg HR',type:'cardio',sets:1}]},
     'P2-3 - Upper A':{color:'#2563eb',icon:'💪',exercises:[
-      {name:'Shoulder Prehab',rx:'band ER ×12–15 · wall slide ×8–10 · scap ×5–8 (~3 min)',type:'mobility',sets:1},
-      {name:'Pull-Ups',rx:'HEAVY · 3 × 4–6 | 2 RIR · +25–30 lb (≈215–220 total) · never to failure',type:'strength',sets:3},
-      {name:'Smith Machine Incline Press',rx:'3 × 6–8 | 1–2 RIR · covers chest + front delts (no OHP)',type:'strength',sets:3},
-      {name:'Seated Cable Row',rx:'2 × 10–12 | 1–2 RIR',type:'strength',sets:2},
-      {name:'Cable Lateral Raise',rx:'2 × 12–20 | 0–2 RIR · single-arm · pulley at LOWEST notch · D-handle · cable runs behind the body',type:'strength',sets:2},
-      {name:'Cable Fly',rx:'1–2 × 12–20 | 1–2 RIR · standing mid-height fly · both pulleys at SHOULDER height · bonus',type:'strength',sets:1,bonus:true},
+      P2_PREHAB,
+      {name:'Pull-Ups',rx:'HEAVY · 3 × 4–6 @ 215 total (BW + ~25) | 2 RIR · rest 3–4 min · goal 15 → 18 TOTAL reps, then +5 lb · no momentum reps',type:'strength',sets:3},
+      {name:'Smith Machine Incline Press',rx:'3 × 6–8 | 1–2 RIR · rest 2–3 min · bench 20–30° · start 155–160',type:'strength',sets:3},
+      {name:'Seated Cable Row',rx:'LAT ROW · 2 × 10–12 | 1–2 RIR · neutral V-handle, elbows tight, pull to the waist',type:'strength',sets:2},
+      {name:'Cable Fly',rx:'2 × 12–20 | 1–2 RIR · superset with lateral raise · standing mid-height fly, pulleys at SHOULDER height',type:'strength',sets:2},
+      {name:'Cable Lateral Raise',rx:'2 × 12–20 | 0–2 RIR · superset with fly · single-arm, pulley at LOWEST notch, cable behind the body',type:'strength',sets:2},
       {name:'Incline DB Curl',rx:'1 × 10–15 | 1–2 RIR · superset with pushdown · 2nd set if time',type:'strength',sets:1},
       {name:'Rope Triceps Pushdown',rx:'1 × 10–15 | 1–2 RIR · superset with curl · 2nd set if time',type:'strength',sets:1},
-      {name:'Dead Hang',rx:'1–2 × 30–60s · shoulder decompression + grip',type:'mobility',sets:1}]},
+      {name:'Dead Hang',rx:'1–2 × 30–60s · decompression + grip · bonus',type:'mobility',sets:1,bonus:true}]},
     'P2-4 - Intervals':{color:'#dc2626',icon:'💨',exercises:[
-      {name:'VO2 Intervals',rx:'8 min w-up · 6 × [1 min hard @ RPE 8–9 / 1 min easy] · 5 min cd (~25 min) · log rep speed + avg HR',type:'cardio',sets:1}]},
+      {name:'VO2 Intervals',rx:'See phase · RPE 8–9 hard reps · log rep speed + avg HR · +0.1–0.2 mph when every rep holds pace and the last stays RPE 8–9 (or add 1% grade any time)',type:'cardio',sets:1}]},
     'P2-5 - Upper B':{color:'#0891b2',icon:'💪',exercises:[
-      {name:'Shoulder Prehab',rx:'band ER ×12–15 · wall slide ×8–10 · scap ×5–8 (~3 min)',type:'mobility',sets:1},
-      {name:'Pull-Ups',rx:"VOLUME · 3 × 8–10 | 1 RIR · bodyweight (+0–10 lb) · straight or neutral grip · no failure",type:'strength',sets:3},
-      {name:'Smith Machine Incline Press',rx:'2 × 8–12 | 1–2 RIR · lighter, higher-rep day',type:'strength',sets:2},
-      {name:'Smith Machine Good Morning',rx:'2 × 8–12 | 2 RIR · 2–3s descent · never to failure',type:'strength',sets:2},
-      {name:'Seated Cable Row',rx:'2 × 10–12 | 1–2 RIR',type:'strength',sets:2},
+      P2_PREHAB,
+      {name:'Smith Machine Flat Press',rx:'3 × 8–12 | 1–2 RIR · rest 2–3 min · CHEST FIRST, fresh · flat bench, bar to mid/lower chest',type:'strength',sets:3},
+      {name:'Pull-Ups',rx:'VOLUME · 3 × 8–10 @ bodyweight | 1–2 RIR · rest 2–3 min · goal 24 → 30 TOTAL reps, then +2.5–5 lb · if set 3 < 8 clean, use 6–10',type:'strength',sets:3},
+      {name:'Wide-Grip Cable Row',rx:'UPPER-BACK ROW · 2 × 10–15 | 1–2 RIR · wide bar, elbows ~45° out, pull to upper abs / lower chest',type:'strength',sets:2},
+      {name:'Cable Fly',rx:'2 × 12–20 | 1–2 RIR · standing mid-height fly, pulleys at SHOULDER height',type:'strength',sets:2},
       {name:'Leg Press',rx:'2 × 8–12 | 1–2 RIR (secondary legs)',type:'strength',sets:2},
-      {name:'Leg Press Calf Press',rx:'2 × 12–15 · straight after leg press, same machine · full stretch, pause both ends',type:'strength',sets:2},
-      {name:'Face Pulls',rx:'1–2 × 12–20 | 1–2 RIR · superset with lateral raise · 2nd set if time',type:'strength',sets:1},
-      {name:'Cable Lateral Raise',rx:'1 × 12–20 | 0–2 RIR · superset with face pulls · single-arm · pulley at LOWEST notch · cable behind the body',type:'strength',sets:1},
-      {name:"Farmer's Walk",rx:'2 × 40m heavy carry · 140 → 150 lb · brace + grip',type:'strength',sets:2},
-      {name:'Parallel-Bar Dips',rx:'1–2 × 6–12 | 1–2 RIR · upright-ish, stop ~parallel · bonus',type:'strength',sets:1,bonus:true},
-      {name:'Hammer Curl',rx:'1–2 × 10–15 | 1–2 RIR · bonus',type:'strength',sets:1,bonus:true},
-      {name:'OH Rope Triceps Extension',rx:'1 × 10–15 | 1–2 RIR · bonus (skip if dips done)',type:'strength',sets:1,bonus:true}]},
+      {name:'Face Pulls',rx:'1 × 15–20 | 1–2 RIR · superset with lateral raise',type:'strength',sets:1},
+      {name:'Cable Lateral Raise',rx:'1 × 12–20 | 0–2 RIR · superset with face pulls · single-arm, LOWEST notch, cable behind the body',type:'strength',sets:1},
+      {name:'Leg Press Calf Press',rx:'2 × 12–15 · bonus · straight after leg press, same machine',type:'strength',sets:2,bonus:true},
+      {name:'Smith Machine Good Morning',rx:'2 × 8–12 | 2 RIR · bonus · 2–3s descent, never to failure',type:'strength',sets:2,bonus:true},
+      {name:"Farmer's Walk",rx:'2 × 40m · bonus · 140 → 150 lb',type:'strength',sets:2,bonus:true},
+      {name:'Hammer Curl',rx:'1–2 × 10–15 | 1–2 RIR · bonus',type:'strength',sets:1,bonus:true}]},
     'P2-6 - Threshold':{color:'#ea580c',icon:'🔥',exercises:[
-      {name:'Threshold Run',rx:'8 min w-up · 20–25 min @ RPE 7–8 · 5 min cd · log speed + avg HR',type:'cardio',sets:1}]},
+      {name:'Threshold Run',rx:'Alternates with Endurance week to week — see phase · RPE 7–8 · log speed + avg HR',type:'cardio',sets:1}]},
     'P2-6 - Endurance':{color:'#16a34a',icon:'🏃',exercises:[
-      {name:'Zone 2 Endurance',rx:'40–45 min very easy Z2 · stretch to 60–75 when you have the window · log avg HR',type:'cardio',sets:1}]},
+      {name:'Zone 2 Endurance',rx:'Alternates with Threshold week to week — see phase · 40–45 min very easy · stretch to 60–75 when you have the window',type:'cardio',sets:1}]},
     'P2-7 - Rest':{color:'#6b7280',icon:'🔄',exercises:[
-      {name:'Full Rest',rx:'Walk · daylight · sleep. Optional easy mobility.',type:'mobility',sets:1}]}
+      {name:'Full Rest',rx:'Walk · daylight · sleep. Optional easy mobility.',type:'mobility',sets:1}]},
+    'P2-X - Full Body (2-lift wk)':{color:'#ca8a04',icon:'⚡',exercises:[
+      {name:'Smith Machine Squat',rx:'2 × 5–8 | 1–2 RIR · rest 2.5–3 min · USE THIS instead of Lower when it\'s midweek and only 1 lift is done',type:'strength',sets:2},
+      {name:'Smith Machine Deadlift',rx:'2 × 5–6 | RPE 7–8 · rest 2.5–3 min',type:'strength',sets:2},
+      {name:'Smith Machine Incline Press',rx:'2 × 6–8 | 1–2 RIR · rest 2–3 min',type:'strength',sets:2},
+      {name:'Pull-Ups',rx:'HEAVY · 2 × 4–6 @ 215 total | 2 RIR · rest 3 min',type:'strength',sets:2},
+      {name:'Seated Leg Curl',rx:'2 × 8–12 | 1–2 RIR · superset with calf press if the setup allows',type:'strength',sets:2},
+      {name:'Leg Press Calf Press',rx:'2 × 12–15',type:'strength',sets:2}]},
   }};
 // Seed Phase 2 once and make it the active program (the Phase 1 3+3 stays in the switcher, untouched).
 // Won't re-add if the user deletes it.
@@ -830,6 +854,16 @@ if(!programs._rowReps1012){
     Object.values(p.days).forEach(d=>{(d&&Array.isArray(d.exercises)?d.exercises:[]).forEach(e=>{
       if(e.name==='Seated Cable Row'&&OLD.includes(e.rx))e.rx='2 × 10–12 | 1–2 RIR'})})});
   programs._rowReps1012=true;save();
+}
+// v34: upgrade an installed Phase 2 to Phase 2.1 — swap in the new days/blocks, keep the user's phase + cycle
+// progress, and reset the saved exercise order for the Phase 2 days so the new order shows. History untouched. Once.
+if(!programs._phase21){const p=programs.list[PHASE2_ID];
+  if(p){const keep=p.activeBlock,cyc=p.cycle,N=JSON.parse(JSON.stringify(PHASE2_PROGRAM));
+    p.name=N.name;p.days=N.days;p.dayOrder=N.dayOrder;p.blocks=N.blocks;
+    p.activeBlock=N.blocks.some(b=>b.id===keep)?keep:'establish';if(cyc)p.cycle=cyc;
+    Object.keys(exerciseOrder).forEach(k=>{if(k.indexOf('P2-')===0)delete exerciseOrder[k]});
+    if(programs.active===PHASE2_ID)PROGRAM=p.days;}
+  programs._phase21=true;save();
 }
 
 // ─── STATE ───
@@ -1066,6 +1100,9 @@ function startNewCycle(){const c=progCycle();c.done={};c.n=(c.n||1)+1;c.startISO
 // A day can be flagged as suboptimal-recovery. When on, sessions render a streamlined version of each
 // exercise: fewer working sets and easier targets. The flag lives on the day's session record so it
 // travels with JSON export/import and is remembered per date.
+function setBodyweight(v){const d=dk(),n=parseFloat(v);
+  if(isNaN(n)||n<=0){if(history[d]&&history[d]._bw!=null){delete history[d]._bw;if(Object.keys(history[d]).filter(k=>k!=='_day').length===0)delete history[d];save()}return}
+  if(!history[d])history[d]={_day:V.day};history[d]._bw=Math.round(n*10)/10;save();toast('Bodyweight saved')}
 function isRecovery(){return sess()._recovery===true}
 function toggleRecovery(){const d=dk();
   if(!(history[d]&&history[d]._recovery)){if(!history[d])history[d]={_day:V.day};history[d]._recovery=true;}
@@ -1283,6 +1320,13 @@ function renderSession(app){
 
   const scroll=h('div',{class:'scroll'}),list=h('div',{style:{padding:'0 10px',paddingBottom:V.showAdd?'320px':'80px'}});
   if(blk)list.appendChild(h('div',{style:{margin:'2px 2px 10px',padding:'7px 10px',background:'#0c0c1a',border:'1px solid var(--border)',borderRadius:'8px',color:'var(--gold)',fontSize:'11px',fontWeight:700}},'📅 '+blk.label));
+  // Bodyweight for the day (stored as history[date]._bw). Pull-up loads are total system weight, so this keeps them honest.
+  {const d=dk(),cur=history[d]&&history[d]._bw,prev=Object.keys(history).filter(k=>k<d&&history[k]&&history[k]._bw).sort().pop();
+   const inp=h('input',{type:'number',inputmode:'decimal',step:'0.1',value:cur||'',placeholder:prev?String(history[prev]._bw):'lb',
+     style:{width:'72px',padding:'5px 7px',background:'#111',border:'1px solid var(--border)',borderRadius:'6px',color:'#eee',fontSize:'13px',textAlign:'center'},
+     onBlur:e=>setBodyweight(e.target.value)});
+   list.appendChild(h('div',{style:{display:'flex',alignItems:'center',gap:'8px',margin:'2px 2px 10px',padding:'6px 10px',background:'#0c0c1a',border:'1px solid var(--border)',borderRadius:'8px',fontSize:'11px',color:'#8b93a2',fontWeight:600}},
+     '⚖️ Bodyweight',inp,h('span',null,'lb'+(prev&&!cur?' · last '+history[prev]._bw:''))));}
   if(rec)list.appendChild(h('div',{style:{margin:'2px 2px 10px',padding:'8px 10px',background:'#f59e0b12',border:'1px solid #f59e0b30',borderRadius:'8px',color:'var(--amber)',fontSize:'11px',fontWeight:600,lineHeight:'1.5'}},
     '🌙 Recovery mode — streamlined: fewer working sets & easier targets. Tap 🌙 in the header to restore the full session.'));
   if(hiddenBonus)list.appendChild(h('div',{style:{margin:'2px 2px 10px',padding:'8px 10px',background:'#0c0c1a',border:'1px dashed var(--border)',borderRadius:'8px',color:'#8b93a2',fontSize:'11px',fontWeight:600,lineHeight:'1.5'}},
@@ -1724,11 +1768,12 @@ function loadXLSX(){
 async function exportXlsx(){
   let XLSX;try{XLSX=await loadXLSX()}catch{toast('Excel CDN unavailable — use JSON export');return}
   const wb=XLSX.utils.book_new();
-  const rows=[['Date','Day','Exercise','Set','Weight','Reps','RIR','Duration','Speed','Elevation','Avg HR','Notes','Muscles']];
+  const rows=[['Date','Day','Exercise','Set','Weight','Reps','RIR','Duration','Speed','Elevation','Avg HR','Notes','Muscles','Bodyweight']];
   Object.keys(history).sort().forEach(d=>{const s=history[d],day=(s._day||'').split(' - ')[1]||'';
+    if(s._bw&&!Object.keys(s).some(k=>k[0]!=='_'))rows.push([d,day,'Bodyweight','','','','','','','','','','',s._bw]);
     Object.keys(s).forEach(ex=>{if(ex.startsWith('_'))return;const sets=s[ex];if(!Array.isArray(sets))return;
-      sets.forEach((st,si)=>{rows.push([d,day,ex,st.type==='cardio'?'—':si+1,st.weight||'',st.reps||'',st.rir||'',st.duration||'',st.speed||'',st.elevation||'',st.hr||'',st.notes||'',(MUSCLE_MAP[ex]||[]).join(', ')])})})});
-  const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=[{wch:12},{wch:20},{wch:28},{wch:5},{wch:8},{wch:5},{wch:6},{wch:8},{wch:6},{wch:8},{wch:7},{wch:30},{wch:18}];
+      sets.forEach((st,si)=>{rows.push([d,day,ex,st.type==='cardio'?'—':si+1,st.weight||'',st.reps||'',st.rir||'',st.duration||'',st.speed||'',st.elevation||'',st.hr||'',st.notes||'',(MUSCLE_MAP[ex]||[]).join(', '),s._bw||''])})})});
+  const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=[{wch:12},{wch:20},{wch:28},{wch:5},{wch:8},{wch:5},{wch:6},{wch:8},{wch:6},{wch:8},{wch:7},{wch:30},{wch:18},{wch:10}];
   XLSX.utils.book_append_sheet(wb,ws,'Training Log');
   const volCols=Object.keys(VOL_TARGETS); // every tracked muscle, so the sheet matches the in-app rollup
   const vr=[['Week',...volCols]];
