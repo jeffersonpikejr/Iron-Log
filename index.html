@@ -131,7 +131,7 @@ textarea.inp{font:14px -apple-system,sans-serif;resize:vertical}
 <body>
 <div id="app"></div>
 <script>
-const APP_VERSION='v35'; // shown in the header + settings panel. Keep in sync with CACHE in sw.js.
+const APP_VERSION='v36'; // shown in the header + settings panel. Keep in sync with CACHE in sw.js.
 const DEFAULT_WORKOUTS = {
   "Day 1 - Zone 2 + Arms/Delts": {
     color:"#2563eb",icon:"🫁",exercises:[
@@ -909,17 +909,62 @@ let V={view:'home',date:new Date(),day:null,openEx:null,curSet:0,showVol:false,s
 function isoDate(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function dk(){return isoDate(V.date)}
 function sess(){return history[dk()]||{}}
-function exSets(n){return sess()[n]||[]}
+function exSets(n){return (history[exDate(n)]||{})[n]||[]}
 function fmtDate(d){const m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],w=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];return w[d.getDay()]+', '+m[d.getMonth()]+' '+d.getDate()}
 function fmtMD(d){const m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return m[d.getMonth()]+' '+d.getDate()}
 function fmtTime(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 function isToday(){const t=new Date(),d=V.date;return t.getFullYear()===d.getFullYear()&&t.getMonth()===d.getMonth()&&t.getDate()===d.getDate()}
 
+// ─── OPEN WORKOUTS (v36) ───
+// A workout is open from its first logged set until you tap Finish, even if that takes more than one day.
+// cycle.sess[workout] = {log:{exercise: date}} remembers which day each exercise was logged on, so the session
+// screen can show all of it while every set stays filed under the day it was done. An exercise keeps the day it was
+// started. More than CARRY_DAYS after the last set, the old sets are NOT shown (typing would overwrite last week's
+// numbers); the banner asks instead: finish it, keep going, or just log and start fresh.
+const CARRY_DAYS=3;
+const keepSet=s=>!!(s&&(s.weight||s.reps||s.duration||s.speed||s.elevation||s.hr||(s.notes&&String(s.notes).trim())));
+function fmtISO(iso){return fmtDate(new Date(iso+'T12:00:00'))}
+function dayGap(a,b){return Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5)}
+function sessInfo(dn){
+  const c=progCycle(),s=c.sess[dn];if(!s||!s.log)return null;
+  const names=Object.keys(s.log).filter(n=>{const a=(history[s.log[n]]||{})[n];return Array.isArray(a)&&a.some(keepSet)});
+  if(!names.length)return null;
+  const dates=[...new Set(names.map(n=>s.log[n]))].sort(),first=dates[0],last=dates[dates.length-1],d=dk(),done=c.done[dn];
+  // A finished workout shows its sets on the days it covers and on the day you tapped Finish; after that the screen is
+  // blank again, so doing the same workout twice in a cycle can't overwrite the first one.
+  const shown=done?(d===s.closedOn||(d>=first&&d<=(done>last?done:last)))
+    :(!!s.keep||(dayGap(last,d)<=CARRY_DAYS&&dayGap(d,first)<=CARRY_DAYS));
+  return{s,names,dates,first,last,done,shown};
+}
+// The day an exercise's sets live under, for the workout on screen: its own day if the open workout has it, else the viewed day.
+function exDate(n){const d=dk(),i=V.day?sessInfo(V.day):null;if(!i||!i.shown)return d;
+  const l=i.s.log[n];return l&&l<=d&&i.names.includes(n)?l:d}
+function sessDates(dn){const d=dk(),i=sessInfo(dn);return[...new Set([...(i&&i.shown?i.dates.filter(x=>x<=d):[]),d])]}
+function trackEx(n,d,isNew){const dn=V.day,hd=history[d];if(!dn||!PROGRAM[dn])return;
+  // A day is labelled with the first workout logged on it; leftovers finished on another workout's day keep their own label.
+  if(isNew&&hd._day&&hd._day!==dn){if(!hd._days)hd._days={};hd._days[n]=dn}
+  const c=progCycle();if(c.done[dn])return;
+  const i=sessInfo(dn);if(i&&!i.shown&&d<i.first)return; // filling in an older day must not replace the open workout
+  if(!c.sess[dn]||(i&&!i.shown))c.sess[dn]={log:{}};
+  c.sess[dn].log[n]=d}
+function dropEx(d,n){const hd=history[d];if(!hd)return;delete hd[n];
+  if(hd._days){delete hd._days[n];if(!Object.keys(hd._days).length)delete hd._days}}
+// Finish dates the workout to its last logged set, so tapping it a day late still records the right day.
+function finishDate(dn){const i=sessInfo(dn);return i?i.last:dk()}
+function setDoneDate(dn,iso){const c=progCycle();
+  if(!c.done[dn]||!/^\d{4}-\d{2}-\d{2}$/.test(iso||'')||iso>isoDate(new Date()))return false;
+  c.done[dn]=iso;save();return true}
+function startOver(dn){const c=progCycle(),i=sessInfo(dn),d=dk(),log={};
+  if(i)i.names.forEach(n=>{if(i.s.log[n]===d)log[n]=d});c.sess[dn]={log};save()}
+
 // ─── EXERCISE ORDER ───
 function getOrderedExercises(dayName){
   const cfg=PROGRAM[dayName];if(!cfg)return[];
   const prescribed=cfg.exercises;
-  const extras=(sess()._extras||[]).filter(e=>!e.day||e.day===dayName).map(e=>({...e,isExtra:true})); // scope extras to their workout
+  // scope extras to their workout; an open workout keeps the ones added on its earlier days
+  const extras=[],today=dk();
+  sessDates(dayName).forEach(d=>((history[d]||{})._extras||[]).forEach(e=>{
+    if((e.day===dayName||(!e.day&&d===today))&&!extras.some(x=>x.name===e.name))extras.push({...e,isExtra:true})}));
   const all=[...prescribed,...extras];
   const order=exerciseOrder[dayName];
   if(!order)return all;
@@ -1004,12 +1049,13 @@ function moveWorkoutExercise(wkey,idx,dir){const cfg=activeProg().days[wkey];if(
 
 // ─── DATA HELPERS ───
 function setData(exName,si,field,val){
-  const d=dk();
+  const d=exDate(exName),isNew=!(history[d]&&history[d][exName]);
   if(!history[d])history[d]={_day:V.day};
   if(history[d]._day==null&&V.day)history[d]._day=V.day; // attribute the day to the workout you log into
   if(!history[d][exName])history[d][exName]=[];
   while(history[d][exName].length<=si)history[d][exName].push({});
   history[d][exName][si][field]=val;
+  trackEx(exName,d,isNew);
   if(field==='weight'&&val){
     const num=parseFloat(val);
     if(!isNaN(num)){if(!weightMemory[exName])weightMemory[exName]=[];
@@ -1019,13 +1065,14 @@ function setData(exName,si,field,val){
   save();
 }
 function setCardio(exName,field,val){
-  const d=dk();
+  const d=exDate(exName),isNew=!(history[d]&&history[d][exName]);
   if(!history[d])history[d]={_day:V.day};
   if(history[d]._day==null&&V.day)history[d]._day=V.day;
   if(!history[d][exName])history[d][exName]=[{}];
   if(!history[d][exName][0])history[d][exName][0]={};
   history[d][exName][0][field]=val;
   history[d][exName][0].type='cardio';
+  trackEx(exName,d,isNew);
   save();
 }
 // A set is "real logged data" if it carries a weight (INCLUDING an explicit 0 — bodyweight/assisted lifts
@@ -1033,7 +1080,7 @@ function setCardio(exName,field,val){
 // sets, which desynced getPrev/preview/getWeights from getPR (which DOES rank 0-load PRs via the rep tiebreak).
 function loggedSet(s){return !!(s&&(s.weight||s.weight===0||s.reps||s.duration))}
 function getPrev(exName){
-  const d=dk();
+  const d=exDate(exName);
   for(const k of Object.keys(history).sort().reverse()){
     if(k===d)continue;const s=history[k]?.[exName];
     if(s?.length>0&&loggedSet(s[0]))return{date:k,sets:s}}
@@ -1043,7 +1090,7 @@ function getPrev(exName){
 // directly (not getPrev, which requires weight/duration) so a note-only session — e.g. "skipped, back
 // pain" with no load — still surfaces. Skips today and the '✓ Done' auto-mark.
 function lastNotes(exName){
-  const d=dk();
+  const d=exDate(exName);
   for(const k of Object.keys(history).sort().reverse()){
     if(k===d)continue;const s=history[k]?.[exName];if(!Array.isArray(s))continue;
     const notes=[];
@@ -1093,7 +1140,7 @@ function getWeights(exName){
 const REP_OPTS=[3,4,5,6,7,8,10,12,15,20];
 function repNum(r){const n=parseInt(r,10);return n>0?n:0}
 function getReps(exName,focus){
-  const d=dk(),seen=new Set(REP_OPTS);let near=0,any=0;
+  const d=exDate(exName),seen=new Set(REP_OPTS);let near=0,any=0;
   Object.keys(history).sort().forEach(k=>{const s=history[k]?.[exName];if(!Array.isArray(s))return;
     s.forEach(set=>{const n=repNum(set&&set.reps);if(!n)return;seen.add(n);any=n;if(k<=d)near=n})});
   let base=[...seen].sort((a,b)=>a-b);
@@ -1125,10 +1172,14 @@ function weeklyVol(){
 // so the routine advances only when you decide the set is complete — never on a calendar boundary.
 function weekStartISO(){const n=new Date();const s=new Date(n.getFullYear(),n.getMonth(),n.getDate()-n.getDay());return isoDate(s)}
 function progCycle(p){p=p||activeProg();if(!p.cycle||typeof p.cycle!=='object')p.cycle={done:{},startISO:weekStartISO(),n:1};
-  if(!p.cycle.done||typeof p.cycle.done!=='object')p.cycle.done={};if(p.cycle.startISO==null)p.cycle.startISO=weekStartISO();return p.cycle}
+  if(!p.cycle.done||typeof p.cycle.done!=='object')p.cycle.done={};if(p.cycle.startISO==null)p.cycle.startISO=weekStartISO();
+  if(!p.cycle.sess||typeof p.cycle.sess!=='object')p.cycle.sess={};return p.cycle}
 function isWorkoutDone(dn){return !!progCycle().done[dn]}
-function toggleWorkoutDone(dn){const c=progCycle();if(c.done[dn])delete c.done[dn];else c.done[dn]=dk();save()}
-function startNewCycle(){const c=progCycle();c.done={};c.n=(c.n||1)+1;c.startISO=dk();save()}
+function toggleWorkoutDone(dn){const c=progCycle(),s=c.sess[dn];
+  if(c.done[dn]){delete c.done[dn];if(s)delete s.closedOn}
+  else{c.done[dn]=finishDate(dn);if(s)s.closedOn=dk()}
+  save()}
+function startNewCycle(){const c=progCycle();c.done={};c.sess={};c.n=(c.n||1)+1;c.startISO=dk();save()}
 
 // ─── RECOVERY (streamlined-day) MODE ───
 // A day can be flagged as suboptimal-recovery. When on, sessions render a streamlined version of each
@@ -1283,23 +1334,24 @@ function renderHome(app){
       border:'1px solid '+(rec?'#f59e0b55':'#282838'),background:rec?'#f59e0b12':'transparent',color:rec?'var(--amber)':'#666'}},
     rec?'🌙 Recovery day — sessions streamlined (tap to undo)':'🌙 Under-recovered? Tap for a streamlined day'));
   const wks=orderedWorkouts();
-  const cyc=progCycle(),WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const cyc=progCycle();
   wks.forEach(dn=>{const cfg=PROGRAM[dn];if(!cfg)return;
     const doneISO=cyc.done[dn],isDone=!!doneISO;
-    const doneDay=isDone?WD[new Date(doneISO+'T12:00:00').getDay()]:null;
+    const open=isDone?null:sessInfo(dn);
+    const openTxt=open?(open.shown?'in progress'+(open.first<dk()?' · since '+fmtISO(open.first):''):'not finished · last logged '+fmtISO(open.last)):null;
     list.appendChild(h('button',{class:'day-card',style:{borderLeft:'4px solid '+cfg.color,background:isDone?cfg.color+'12':'var(--card)'},
       onClick:()=>{V.day=dn;V.view='session';V.openEx=null;V.showAdd=false;V.addFilter='';V.reorder=false;render()}},
       h('div',{class:'day-left'},h('span',{style:{fontSize:'20px'}},cfg.icon),
-        h('div',null,h('div',{class:'day-name'},wkName(dn)),isDone?h('div',{class:'day-num',style:{color:'var(--green)'}},'done · '+doneDay):null)),
+        h('div',null,h('div',{class:'day-name'},wkName(dn)),isDone?h('div',{class:'day-num',style:{color:'var(--green)'}},'done · '+fmtISO(doneISO)):open?h('div',{class:'day-num',style:{color:'var(--amber)'}},openTxt):null)),
       h('div',{class:'day-right'},
         isDone?h('span',{style:{fontSize:'15px',color:'var(--green)'}},'✓'):h('span',{style:{color:'#444',fontSize:'14px'}},'›'))));
   });
   if(!wks.length)list.appendChild(h('div',{style:{padding:'20px 12px',textAlign:'center',color:'#666',fontSize:'12px'}},'No workouts in this program yet.'));
   // Cycle progress + manual reset — advance when YOUR rotation is done, not on a calendar boundary.
-  if(wks.length){const nDone=Object.keys(cyc.done).length;
+  if(wks.length){const nDone=Object.keys(cyc.done).length,nOpen=wks.filter(dn=>!cyc.done[dn]&&sessInfo(dn)).length;
     list.appendChild(h('div',{style:{display:'flex',alignItems:'center',justifyContent:'space-between',gap:'8px',margin:'12px 2px 4px'}},
       h('span',{style:{fontSize:'11px',color:'#888',fontWeight:600}},'Cycle '+(cyc.n||1)+' · '+nDone+' done'),
-      h('button',{class:'mini-btn',onClick:()=>{if(nDone===0||confirm('Start a fresh cycle? Clears the '+nDone+' check-mark'+(nDone===1?'':'s')+'. (Logged history is kept.)')){startNewCycle();toast('New cycle started');render()}}},'↻ New cycle')));}
+      h('button',{class:'mini-btn',onClick:()=>{if((!nDone&&!nOpen)||confirm('Start a fresh cycle? Clears the '+nDone+' check-mark'+(nDone===1?'':'s')+(nOpen?' and closes '+nOpen+' unfinished workout'+(nOpen===1?'':'s'):'')+'. (Logged history is kept.)')){startNewCycle();toast('New cycle started');render()}}},'↻ New cycle')));}
   list.appendChild(h('button',{class:'add-btn',style:{marginTop:'6px'},onClick:()=>{V.view='progEdit';V.addWkOpen=false;V.editWorkout=null;render()}},'✎ Edit program · workouts'));
   scroll.appendChild(list);
   scroll.appendChild(h('button',{class:'vol-toggle',onClick:()=>{V.showVol=!V.showVol;render()}},(V.showVol?'Hide':'📊')+' Volume (this cycle)'));
@@ -1328,6 +1380,32 @@ function renderHome(app){
   app.appendChild(scroll);
 }
 
+// Tells you when the workout on screen started on an earlier day, was never finished, or is already finished.
+function sessBanner(dn){
+  const i=sessInfo(dn),d=dk();if(!i)return null;
+  const box=(clr,txt,...btns)=>h('div',{style:{margin:'2px 2px 10px',padding:'8px 10px',background:'#0c0c1a',border:'1px solid var(--border)',borderRadius:'8px',color:clr,fontSize:'11px',fontWeight:600,lineHeight:'1.5'}},
+    txt,h('div',{style:{display:'flex',gap:'8px',flexWrap:'wrap',marginTop:'7px'}},...btns));
+  const btn=(t,fn)=>h('button',{class:'mini-btn',onClick:fn}, t),n=i.names.length,ex=n+' exercise'+(n===1?'':'s')+' logged';
+  if(i.done)return i.shown?null:box('var(--green)','✓ Finished '+fmtISO(i.done)+'. Log below to do it again today.',
+    btn('See those sets',()=>{V.date=new Date(i.last+'T12:00:00');V.openEx=null;render()}));
+  if(i.shown)return i.first<d?box('var(--amber)','▶ In progress since '+fmtISO(i.first)+' · '+ex+'. They stay checked off until you tap Finish, and each keeps the day you did it.',
+    btn('Start over today',()=>{if(confirm('Start this workout over today? The sets you already logged stay in your history.')){startOver(dn);V.openEx=null;render()}})):null;
+  return i.last<d?box('var(--amber)','⏸ Not finished · last logged '+fmtISO(i.last)+' ('+ex+'). Finish it, keep going, or just log below to start fresh.',
+    btn('✓ Finish, dated '+fmtISO(i.last),()=>{toggleWorkoutDone(dn);toast('✓ Done '+fmtISO(i.last));render()}),
+    btn('Keep going',()=>{i.s.keep=true;save();V.openEx=null;render()})):null;
+}
+// "Completed on" row: changes the workout's completion date only, never the day a set is filed under.
+function doneRow(dn){
+  const iso=progCycle().done[dn],inp=h('input',{type:'date',max:isoDate(new Date()),'aria-label':'Completed on',
+    style:{padding:'7px 9px',background:'#111',border:'1px solid var(--border)',borderRadius:'6px',color:'#eee',fontSize:'14px',colorScheme:'dark'}});
+  inp.value=iso;
+  // Saved without a re-render: redrawing here would close the phone's date picker mid-choice.
+  inp.addEventListener('change',()=>{if(!inp.value)return;
+    if(setDoneDate(dn,inp.value))toast('Completed '+fmtISO(inp.value));else toast('Pick today or earlier')});
+  inp.addEventListener('blur',()=>{inp.value=progCycle().done[dn]||iso});
+  return h('label',{style:{display:'flex',alignItems:'center',justifyContent:'space-between',gap:'8px',margin:'10px 2px 4px',fontSize:'12px',color:'#999',fontWeight:600}},'✎ Completed on',inp);
+}
+
 function renderSession(app){
   const cfg=PROGRAM[V.day];if(!cfg)return;
   let allEx=getOrderedExercises(V.day);
@@ -1354,6 +1432,7 @@ function renderSession(app){
 
   const scroll=h('div',{class:'scroll'}),list=h('div',{style:{padding:'0 10px',paddingBottom:V.showAdd?'320px':'80px'}});
   if(blk)list.appendChild(h('div',{style:{margin:'2px 2px 10px',padding:'7px 10px',background:'#0c0c1a',border:'1px solid var(--border)',borderRadius:'8px',color:'var(--gold)',fontSize:'11px',fontWeight:700}},'📅 '+blk.label));
+  {const b=sessBanner(V.day);if(b)list.appendChild(b)}
   // Bodyweight for the day (stored as history[date]._bw). Pull-up loads are total system weight, so this keeps them honest.
   {const d=dk(),cur=history[d]&&history[d]._bw,prev=Object.keys(history).filter(k=>k<d&&history[k]&&history[k]._bw).sort().pop();
    const inp=h('input',{type:'number',inputmode:'decimal',step:'0.1',value:cur||'',placeholder:prev?String(history[prev]._bw):'lb',
@@ -1368,7 +1447,7 @@ function renderSession(app){
 
   allEx.forEach((ex,i)=>{
     const isOpen=V.openEx===i&&!V.reorder;
-    const sets=exSets(ex.name);
+    const sets=exSets(ex.name),xd=exDate(ex.name);
     const hasData=sets.length>0&&(sets[0].weight||sets[0].reps||sets[0].notes||sets[0].duration);
     const preview=hasData&&ex.type==='strength'?sets.filter(loggedSet).map(s=>(s.weight||s.weight===0?s.weight:'')+'×'+(s.reps||'?')).join(' → '):'';
     // Prescription/sets layer: block override → recovery override (recovery wins when a day is flagged).
@@ -1388,14 +1467,15 @@ function renderSession(app){
 
     const btn=h('button',{class:'ex-btn',style:{borderLeft:'3px solid '+(hasData?'var(--green)':ex.isExtra?'var(--amber)':cfg.color)},
       onClick:()=>{if(V.reorder)return;
-        if(!isOpen){const a=sess()[ex.name];if(Array.isArray(a)){const c=a.filter(s=>s&&(s.weight||s.reps||s.duration||s.speed||s.elevation||s.hr||(s.notes&&String(s.notes).trim())));
-          if(c.length!==a.length){if(c.length)history[dk()][ex.name]=c;else delete history[dk()][ex.name];save()}}}
+        if(!isOpen){const a=(history[xd]||{})[ex.name];if(Array.isArray(a)){const c=a.filter(keepSet);
+          if(c.length!==a.length){if(c.length)history[xd][ex.name]=c;else dropEx(xd,ex.name);save()}}}
         V.openEx=isOpen?null:i;V.curSet=0;render()}},
       h('div',{style:{flex:1}},
         h('div',{style:{display:'flex',alignItems:'center',gap:'6px'}},h('span',{class:'ex-name'},ex.name),ex.isExtra?h('span',{class:'extra-tag'},'EXTRA'):null,rec?h('span',{class:'extra-tag'},'🌙'):null),
         h('div',{class:'ex-rx'+(rec?' ':''),style:rec?{color:'var(--amber)'}:null},rxShown),
         (rec&&ex.type==='strength'&&baseSets<effBase)?h('div',{class:'ex-preview',style:{color:'var(--amber)'}},'🌙 streamlined to '+baseSets+' working set'+(baseSets===1?'':'s')+' (from '+effBase+')'):null,
-        preview?h('div',{class:'ex-preview'},preview):null),
+        preview?h('div',{class:'ex-preview'},preview):null,
+        hasData&&xd!==dk()?h('div',{class:'ex-rx'},'done '+fmtISO(xd)):null),
       h('div',{style:{display:'flex',alignItems:'center',gap:'6px'}},
         hasData?h('span',{style:{color:'var(--green)',fontSize:'13px'}},'✓'):null,
         V.reorder?null:h('span',{style:{color:'#444',fontSize:'15px',transform:isOpen?'rotate(90deg)':'none',transition:'transform .15s'}},'›')));
@@ -1406,6 +1486,7 @@ function renderSession(app){
     if(isOpen){
       const panel=h('div',{class:'ex-panel'});
       const prev=getPrev(ex.name);const pr=getPR(ex.name);
+      if(hasData&&xd!==dk())panel.appendChild(h('div',{style:{fontSize:'11px',color:'var(--amber)',fontWeight:600,marginBottom:'8px'}},'Logged '+fmtISO(xd)+' · changes here are saved to that day'));
 
       if(ex.type==='cardio'||ex.type==='mobility'){
         if(ex.type==='cardio'){
@@ -1516,11 +1597,13 @@ function renderSession(app){
   });
 
   if(!V.reorder){
+    const fd=finishDate(V.day);
+    if(wdone)list.appendChild(doneRow(V.day));
     list.appendChild(h('button',{style:wdone
         ?{width:'100%',marginTop:'6px',padding:'12px',borderRadius:'10px',fontSize:'14px',fontWeight:700,cursor:'pointer',background:'#0c1a0c',color:'var(--green)',border:'1px solid #22c55e40'}
         :{width:'100%',marginTop:'6px',padding:'13px',borderRadius:'10px',fontSize:'14px',fontWeight:700,cursor:'pointer',background:'var(--green)',color:'#04120a',border:'none'},
-      onClick:()=>{toggleWorkoutDone(V.day);toast(isWorkoutDone(V.day)?'✓ Workout done':'Marked not done');render()}},
-      wdone?'✓ Done this cycle · tap to undo':'✓ Finish workout'));
+      onClick:()=>{toggleWorkoutDone(V.day);toast(isWorkoutDone(V.day)?'✓ Workout done · '+fmtISO(fd):'Marked not done');render()}},
+      wdone?'✓ Done this cycle · tap to undo':'✓ Finish workout'+(fd!==dk()?' · dated '+fmtISO(fd):'')));
     list.appendChild(h('button',{class:'add-btn',style:{borderColor:V.showAdd?'var(--accent)':'#282838'},
       onClick:()=>{V.showAdd=!V.showAdd;V.addFilter='';V.addPermanent=false;render()}},V.showAdd?'✕ Cancel':'+ Add Exercise'));
     if(V.showAdd){
@@ -1601,7 +1684,9 @@ function addExtra2(name,type){
   history[d]._extras.push({name,rx:'Custom',type:type||'strength',sets:3,day:V.day});
   if(!customExercises.includes(name)&&!COMMON_EXTRAS.includes(name))customExercises.push(name);
   V.showAdd=false;V.addFilter='';save();toast(name+' added (this session)');render();}
-function removeExtra(exName){const d=dk();if(history[d]){history[d]._extras=(history[d]._extras||[]).filter(e=>!(e.name===exName&&(!e.day||e.day===V.day)));delete history[d][exName]}V.openEx=null;save()}
+function removeExtra(exName){const xd=exDate(exName);
+  sessDates(V.day).forEach(d=>{const hd=history[d];if(hd&&hd._extras)hd._extras=hd._extras.filter(e=>!(e.name===exName&&(!e.day||e.day===V.day)))});
+  dropEx(xd,exName);V.openEx=null;save()}
 
 // ─── PROGRAM BUILDER UI ───
 function editorHead(title,onBack,right){
@@ -1806,7 +1891,8 @@ async function exportXlsx(){
   Object.keys(history).sort().forEach(d=>{const s=history[d],day=(s._day||'').split(' - ')[1]||'';
     if(s._bw&&!Object.keys(s).some(k=>k[0]!=='_'))rows.push([d,day,'Bodyweight','','','','','','','','','','',s._bw]);
     Object.keys(s).forEach(ex=>{if(ex.startsWith('_'))return;const sets=s[ex];if(!Array.isArray(sets))return;
-      sets.forEach((st,si)=>{rows.push([d,day,ex,st.type==='cardio'?'—':si+1,st.weight||'',st.reps||'',st.rir||'',st.duration||'',st.speed||'',st.elevation||'',st.hr||'',st.notes||'',(MUSCLE_MAP[ex]||[]).join(', '),s._bw||''])})})});
+      const exDay=((s._days&&s._days[ex])||'').split(' - ')[1]||day;
+      sets.forEach((st,si)=>{rows.push([d,exDay,ex,st.type==='cardio'?'—':si+1,st.weight||'',st.reps||'',st.rir||'',st.duration||'',st.speed||'',st.elevation||'',st.hr||'',st.notes||'',(MUSCLE_MAP[ex]||[]).join(', '),s._bw||''])})})});
   const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=[{wch:12},{wch:20},{wch:28},{wch:5},{wch:8},{wch:5},{wch:6},{wch:8},{wch:6},{wch:8},{wch:7},{wch:30},{wch:18},{wch:10}];
   XLSX.utils.book_append_sheet(wb,ws,'Training Log');
   const volCols=Object.keys(VOL_TARGETS); // every tracked muscle, so the sheet matches the in-app rollup
@@ -1829,6 +1915,19 @@ async function exportXlsx(){
   Object.keys(pm).sort().forEach(ex=>pr.push([ex,pm[ex].w,pm[ex].r,pm[ex].d,Math.round(pm[ex].e*10)/10,(MUSCLE_MAP[ex]||[]).join(', ')]));
   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(pr),'PRs');
   XLSX.writeFile(wb,'IronLog-'+dk()+'.xlsx');LS.set('lastBackup',Date.now());toast('Excel exported!');render()}
+
+// v36: pick up a workout that was already part-logged when this update landed (last few days, this cycle, not finished). Once.
+if(!programs._openSess){const p=activeProg(),c=progCycle(),t=isoDate(new Date());
+  Object.keys(history).sort().forEach(d=>{const hd=history[d]||{},dn=hd._day,cfg=dn&&p.days[dn];
+    if(!cfg||c.done[dn]||d>t||d<c.startISO||dayGap(d,t)>CARRY_DAYS)return;
+    const mine=new Set([...cfg.exercises,...(hd._extras||[]).filter(e=>!e.day||e.day===dn)].map(e=>e.name));
+    Object.keys(hd).forEach(n=>{if(mine.has(n)&&Array.isArray(hd[n])&&hd[n].some(keepSet))(c.sess[dn]||(c.sess[dn]={log:{}})).log[n]=d})});
+  programs._openSess=true;save();
+}
+// Left open overnight, the app used to stay on yesterday's date and file today's sets there. Move on when it comes back to the front.
+let lastToday=isoDate(new Date());
+document.addEventListener('visibilitychange',()=>{const t=isoDate(new Date());if(document.visibilityState!=='visible'||t===lastToday)return;
+  if(dk()===lastToday){V.date=new Date();render()}lastToday=t});
 
 render();
 if('serviceWorker' in navigator){
