@@ -131,7 +131,7 @@ textarea.inp{font:14px -apple-system,sans-serif;resize:vertical}
 <body>
 <div id="app"></div>
 <script>
-const APP_VERSION='v37'; // shown in the header + settings panel. Keep in sync with CACHE in sw.js.
+const APP_VERSION='v38'; // shown in the header + settings panel. Keep in sync with CACHE in sw.js.
 const DEFAULT_WORKOUTS = {
   "Day 1 - Zone 2 + Arms/Delts": {
     color:"#2563eb",icon:"🫁",exercises:[
@@ -824,8 +824,8 @@ const PHASE2_PROGRAM={name:'3+3 Phase 2.1',
       {name:'Wide-Grip Cable Row',rx:'UPPER-BACK ROW · 2 × 10–15 | 1–2 RIR · wide bar, elbows ~45° out, pull to upper abs / lower chest',type:'strength',sets:2},
       {name:'Cable Fly',rx:'2 × 12–20 | 1–2 RIR, last set to FAILURE · standing mid-height fly, pulleys at SHOULDER height',rxLite:'1 × 12–20 | 3–4 RIR · no failure today',type:'strength',sets:2},
       {name:'Leg Press',rx:'2 × 8–12 | 1–2 RIR (secondary legs)',type:'strength',sets:2},
-      {name:'Face Pulls',rx:'1 × 15–20 | to FAILURE · superset with lateral raise',rxLite:'1 × 15–20 | 3–4 RIR · no failure today',type:'strength',sets:1},
-      {name:'Cable Lateral Raise',rx:'1 × 12–20 | to FAILURE · superset with face pulls · single-arm, LOWEST notch, cable behind the body',rxLite:'1 × 12–20 | 3–4 RIR · no failure today',type:'strength',sets:1},
+      {name:'Face Pulls',rx:'1–2 × 15–20 | last set to FAILURE · superset with lateral raise · 2nd round optional',rxLite:'1 × 15–20 | 3–4 RIR · no failure today',type:'strength',sets:1},
+      {name:'Cable Lateral Raise',rx:'1–2 × 12–20 | last set to FAILURE · superset with face pulls · 2nd round optional · single-arm, LOWEST notch, cable behind the body',rxLite:'1 × 12–20 | 3–4 RIR · no failure today',type:'strength',sets:1},
       {name:'Leg Press Calf Press',rx:'2 × 12–15 · bonus · straight after leg press, same machine',type:'strength',sets:2,bonus:true},
       {name:'Smith Machine Good Morning',rx:'2 × 8–12 | 2 RIR · bonus · 2–3s descent, never to failure',type:'strength',sets:2,bonus:true},
       {name:"Farmer's Walk",rx:'2 × 40m · bonus · 140 → 150 lb',type:'strength',sets:2,bonus:true},
@@ -923,6 +923,14 @@ if(!programs._phase21v35){const p=programs.list[PHASE2_ID];
     (p.blocks||[]).forEach(b=>{const w=N.blocks.find(x=>x.id===b.id);if(w){b.rx=w.rx;b.note=w.note}});
   }
   programs._phase21v35=true;save();
+}
+// v38: an optional second round of face pulls + lateral raises on Upper B. Still one required set each, so deload and
+// recovery days are unchanged. A prescription edited by hand is left alone. Once.
+if(!programs._ub2nd){const d=((programs.list[PHASE2_ID]||{}).days||{})['P2-5 - Upper B'];
+  if(d&&Array.isArray(d.exercises))[['Face Pulls','1 × 15–20 | to FAILURE · superset with lateral raise'],
+    ['Cable Lateral Raise','1 × 12–20 | to FAILURE · superset with face pulls · single-arm, LOWEST notch, cable behind the body']].forEach(([n,rx])=>{
+    const e=d.exercises.find(x=>x.name===n);if(e&&e.rx===rx)e.rx=PHASE2_PROGRAM.days['P2-5 - Upper B'].exercises.find(x=>x.name===n).rx});
+  programs._ub2nd=true;save();
 }
 
 // ─── STATE ───
