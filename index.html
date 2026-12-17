@@ -131,7 +131,7 @@ textarea.inp{font:14px -apple-system,sans-serif;resize:vertical}
 <body>
 <div id="app"></div>
 <script>
-const APP_VERSION='v38'; // shown in the header + settings panel. Keep in sync with CACHE in sw.js.
+const APP_VERSION='v39'; // shown in the header + settings panel. Keep in sync with CACHE in sw.js.
 const DEFAULT_WORKOUTS = {
   "Day 1 - Zone 2 + Arms/Delts": {
     color:"#2563eb",icon:"🫁",exercises:[
@@ -829,7 +829,8 @@ const PHASE2_PROGRAM={name:'3+3 Phase 2.1',
       {name:'Leg Press Calf Press',rx:'2 × 12–15 · bonus · straight after leg press, same machine',type:'strength',sets:2,bonus:true},
       {name:'Smith Machine Good Morning',rx:'2 × 8–12 | 2 RIR · bonus · 2–3s descent, never to failure',type:'strength',sets:2,bonus:true},
       {name:"Farmer's Walk",rx:'2 × 40m · bonus · 140 → 150 lb',type:'strength',sets:2,bonus:true},
-      {name:'Hammer Curl',rx:'1–2 × 10–15 | last set to FAILURE · bonus',rxLite:'1 × 10–15 | 3–4 RIR · no failure today',type:'strength',sets:1,bonus:true}]},
+      {name:'Hammer Curl',rx:'1–2 × 10–15 | last set to FAILURE · bonus · superset with pushdown',rxLite:'1 × 10–15 | 3–4 RIR · no failure today',type:'strength',sets:1,bonus:true},
+      {name:'Rope Triceps Pushdown',rx:'1 × 10–15 | to FAILURE · bonus · superset with hammer curl',rxLite:'1 × 10–15 | 3–4 RIR · no failure today',type:'strength',sets:1,bonus:true}]},
     'P2-6 - Threshold':{color:'#ea580c',icon:'🔥',exercises:[
       {name:'Threshold Run',rx:'Alternates with Endurance week to week — see phase · RPE 7–8 · log speed + avg HR',type:'cardio',sets:1}]},
     'P2-6 - Endurance':{color:'#16a34a',icon:'🏃',exercises:[
@@ -931,6 +932,16 @@ if(!programs._ub2nd){const d=((programs.list[PHASE2_ID]||{}).days||{})['P2-5 - U
     ['Cable Lateral Raise','1 × 12–20 | to FAILURE · superset with face pulls · single-arm, LOWEST notch, cable behind the body']].forEach(([n,rx])=>{
     const e=d.exercises.find(x=>x.name===n);if(e&&e.rx===rx)e.rx=PHASE2_PROGRAM.days['P2-5 - Upper B'].exercises.find(x=>x.name===n).rx});
   programs._ub2nd=true;save();
+}
+// v39: a bonus rope pushdown on Upper B, next to the hammer curl, so the week has an arms-down triceps lift as well as
+// Upper A's overhead extension. Skipped if the day already has one; a hand-edited hammer curl text is left alone. Once.
+if(!programs._ubPush){const K='P2-5 - Upper B',HC='Hammer Curl',PD='Rope Triceps Pushdown',d=((programs.list[PHASE2_ID]||{}).days||{})[K];
+  if(d&&Array.isArray(d.exercises)&&!d.exercises.some(x=>x.name===PD)){
+    const N=JSON.parse(JSON.stringify(PHASE2_PROGRAM.days[K].exercises)),i=d.exercises.findIndex(x=>x.name===HC),e=d.exercises[i];
+    d.exercises.splice(i>=0?i+1:d.exercises.length,0,N.find(x=>x.name===PD));
+    if(e&&e.rx==='1–2 × 10–15 | last set to FAILURE · bonus')e.rx=N.find(x=>x.name===HC).rx;
+    const o=exerciseOrder[K];if(Array.isArray(o)&&!o.includes(PD)){const j=o.indexOf(HC);if(j>=0)o.splice(j+1,0,PD)}}
+  programs._ubPush=true;save();
 }
 
 // ─── STATE ───

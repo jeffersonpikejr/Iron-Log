@@ -1,4 +1,4 @@
-const CACHE = 'ironlog-v38';
+const CACHE = 'ironlog-v39';
 // Same-origin app shell — cached atomically on install (all must succeed).
 const CORE = [
   './',

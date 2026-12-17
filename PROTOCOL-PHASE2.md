@@ -1,6 +1,6 @@
 # The 3+3 Protocol · Phase 2.1
 
-*Iron Log · training reference · v38*
+*Iron Log · training reference · v39*
 
 Phase 2.1 keeps the 3+3 shape: three lifts and three cardio sessions a week, each 45 minutes or less. Phase 2 (v31–v33) came from the Aug–Nov block review. Phase 2.1 (v34, Dec 2 2026) adds changes from an outside review that Jefferson accepted. Phase 1 ([PROTOCOL.md](PROTOCOL.md)) stays in the app's program switcher, unchanged.
 
@@ -48,7 +48,7 @@ Phase 2.1 keeps the 3+3 shape: three lifts and three cardio sessions a week, eac
 
 **Upper A:** shoulder prehab · pull-ups HEAVY 3 × 4–6 @ 215 total (2 RIR, 15 → 18 total reps) · Smith incline 3 × 6–8 · seated cable row (lat) 2 × 10–12 · cable fly 2 × 12–20 **(F)** ⇄ cable lateral raise 2 × 12–20 **(F)** · incline DB curl **(F)** ⇄ overhead rope extension **(F)** 1 × 10–15 · dead hang *(bonus)*.
 
-**Upper B:** shoulder prehab · Smith flat press 3 × 8–12 · pull-ups VOLUME 3 × 8–10 at BW (24 → 30 total reps) · wide-grip cable row 2 × 10–15 · cable fly 2 × 12–20 **(F)** · leg press 2 × 8–12 · face pulls 1–2 × 15–20 **(F)** ⇄ lateral raise 1–2 × 12–20 **(F)**, second round optional (v38) · calf press, good morning, farmer's walk, hammer curl **(F)** *(bonus)*.
+**Upper B:** shoulder prehab · Smith flat press 3 × 8–12 · pull-ups VOLUME 3 × 8–10 at BW (24 → 30 total reps) · wide-grip cable row 2 × 10–15 · cable fly 2 × 12–20 **(F)** · leg press 2 × 8–12 · face pulls 1–2 × 15–20 **(F)** ⇄ lateral raise 1–2 × 12–20 **(F)**, second round optional (v38) · calf press, good morning, farmer's walk, hammer curl **(F)** ⇄ rope pushdown 1 × 10–15 **(F)** (v39) *(bonus)*.
 
 **Full Body (2-lift week):** Smith squat 2 × 5–8 · Smith deadlift 2 × 5–6 · Smith incline 2 × 6–8 · pull-ups heavy 2 × 4–6 · seated leg curl 2 × 8–12 **(F)** · calf press 2 × 12–15 · lateral raise 2 × 12–20 **(F)** ⇄ incline DB curl 1 × 10–15 **(F)**, then overhead rope extension 1 × 10–15 **(F)**.
 
@@ -72,4 +72,4 @@ Phase 2.1 keeps the 3+3 shape: three lifts and three cardio sessions a week, eac
 | Chest | 10 | 7 |
 | Back | 10 | 7 |
 | Side delts | 3 (4 with the optional round) | 3 (4) |
-| Arms (direct) | 2 | 2 |
+| Arms (direct) | 2 (4 with the bonus curl + pushdown) | 2 (4) |
