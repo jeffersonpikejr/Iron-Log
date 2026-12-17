@@ -131,7 +131,7 @@ textarea.inp{font:14px -apple-system,sans-serif;resize:vertical}
 <body>
 <div id="app"></div>
 <script>
-const APP_VERSION='v36'; // shown in the header + settings panel. Keep in sync with CACHE in sw.js.
+const APP_VERSION='v37'; // shown in the header + settings panel. Keep in sync with CACHE in sw.js.
 const DEFAULT_WORKOUTS = {
   "Day 1 - Zone 2 + Arms/Delts": {
     color:"#2563eb",icon:"🫁",exercises:[
@@ -187,8 +187,8 @@ const DEFAULT_WORKOUTS = {
     ]},
 };
 // Old defaults + common extras (all available via + Add Exercise)
-const COMMON_EXTRAS=["Seated Cable Row","Wide-Grip Cable Pulldown","Kneeling Cable Lat Pulldown","Cable Shrugs","Chest-Supported Row","Lat Pulldown","DB Shrugs","Landmine Press","Face Pulls","Cable Crossover","Hammer Curl","Preacher Curl","Barbell Curl","Skull Crushers","Dips","Close-Grip Bench","Arnold Press","Seated DB Overhead Press","DB Lateral Raise","Upright Row","Cable Fly","Parallel-Bar Dips","Barbell Row","T-Bar Row","Pendlay Row","Front Squat","Hack Squat","Leg Press","Hip Thrust","Bulgarian Split Squat","Sumo Deadlift","Conventional Deadlift","Smith Machine Deadlift","Good Morning","Smith Machine Good Morning","Box / Squat Jumps","Glute Ham Raise","Cable Crunch","Hanging Leg Raise","Ab Wheel","Farmer's Walk","Incline Walk","Stairmaster","Rowing Machine","Bike Sprint"];
-const MUSCLE_MAP={"Incline DB Press":["Chest"],"Machine Chest Press":["Chest"],"Cable Chest Press":["Chest"],"Landmine Press":["Chest","Delts"],"Low-Angle Cable Fly":["Chest"],"Cable Crossover":["Chest"],"Chest-Supported Row":["Back"],"Seated Cable Row":["Back"],"Single-Arm DB Row":["Back"],"Incline DB Row":["Back"],"DB Pullover":["Back","Chest"],"Neutral-Grip Pull-Ups":["Back"],"Lat Pulldown":["Back"],"Wide-Grip Cable Pulldown":["Back"],"Kneeling Cable Lat Pulldown":["Back"],"Barbell Row":["Back"],"T-Bar Row":["Back"],"Pendlay Row":["Back"],"Rear Delt Cable Fly":["Delts"],"Machine Lateral Raise":["Delts"],"DB Shrugs":["Traps"],"Cable Shrugs":["Traps"],"Face Pulls":["Delts"],"Arnold Press":["Delts"],"DB Lateral Raise":["Delts"],"Upright Row":["Delts"],"Rope Triceps Pushdown":["Arms"],"OH Rope Triceps Extension":["Arms"],"Incline DB Curl":["Arms"],"Skull Crushers":["Arms"],"Dips":["Arms","Chest"],"Close-Grip Bench":["Arms","Chest"],"Hammer Curl":["Arms"],"Preacher Curl":["Arms"],"Barbell Curl":["Arms"],"Safety Bar Squat":["Quads","Glutes"],"Walking Lunges":["Quads","Glutes"],"Seated Leg Extension":["Quads"],"Front Squat":["Quads"],"Hack Squat":["Quads"],"Leg Press":["Quads","Glutes"],"Bulgarian Split Squat":["Quads","Glutes"],"Romanian Deadlift":["Hamstrings","Glutes"],"Seated Leg Curl":["Hamstrings"],"Good Morning":["Hamstrings","Glutes"],"Glute Ham Raise":["Hamstrings"],"Hip Thrust":["Glutes"],"Standing Calf Raise":["Calves"],"Sumo Deadlift":["Glutes","Hamstrings"],"Conventional Deadlift":["Back","Hamstrings"],"Pallof Press":["Core"],"Cable Crunch":["Core"],"Hanging Leg Raise":["Core"],"Ab Wheel":["Core"],"45° Back Extension":["Hamstrings","Glutes"],"Seated Calf Raise":["Calves"],"Cable Hip Abduction":["Glutes"],"Farmer's Walk":["Traps","Core"],"Cable Lateral Raise":["Delts"],"Machine Shoulder Press":["Delts"],"Smith Machine Squat":["Quads","Glutes"],"Leg Press Calf Press":["Calves"],"Smith Machine Incline Press":["Chest","Delts"],"Pull-Ups":["Back"],"Seated DB Calf Raise":["Calves"],"Smith Machine Deadlift":["Glutes","Hamstrings","Quads"],"Seated DB Overhead Press":["Delts"],"Smith Machine Good Morning":["Hamstrings","Glutes"],"Parallel-Bar Dips":["Chest","Arms"],"Cable Fly":["Chest"],"Smith Machine Flat Press":["Chest"],"Wide-Grip Cable Row":["Back"]};
+const COMMON_EXTRAS=["Seated Cable Row","Wide-Grip Cable Pulldown","Kneeling Cable Lat Pulldown","Cable Shrugs","Chest-Supported Row","Lat Pulldown","DB Shrugs","Landmine Press","Face Pulls","Cable Crossover","Hammer Curl","Preacher Curl","Barbell Curl","Skull Crushers","Dips","Close-Grip Bench","Arnold Press","Seated DB Overhead Press","DB Lateral Raise","Upright Row","Cable Fly","Pec Deck","Parallel-Bar Dips","Barbell Row","T-Bar Row","Pendlay Row","Front Squat","Hack Squat","Leg Press","Hip Thrust","Bulgarian Split Squat","Sumo Deadlift","Conventional Deadlift","Smith Machine Deadlift","Good Morning","Smith Machine Good Morning","Box / Squat Jumps","Glute Ham Raise","Cable Crunch","Hanging Leg Raise","Ab Wheel","Farmer's Walk","Incline Walk","Stairmaster","Rowing Machine","Bike Sprint"];
+const MUSCLE_MAP={"Incline DB Press":["Chest"],"Machine Chest Press":["Chest"],"Cable Chest Press":["Chest"],"Landmine Press":["Chest","Delts"],"Low-Angle Cable Fly":["Chest"],"Cable Crossover":["Chest"],"Chest-Supported Row":["Back"],"Seated Cable Row":["Back"],"Single-Arm DB Row":["Back"],"Incline DB Row":["Back"],"DB Pullover":["Back","Chest"],"Neutral-Grip Pull-Ups":["Back"],"Lat Pulldown":["Back"],"Wide-Grip Cable Pulldown":["Back"],"Kneeling Cable Lat Pulldown":["Back"],"Barbell Row":["Back"],"T-Bar Row":["Back"],"Pendlay Row":["Back"],"Rear Delt Cable Fly":["Delts"],"Machine Lateral Raise":["Delts"],"DB Shrugs":["Traps"],"Cable Shrugs":["Traps"],"Face Pulls":["Delts"],"Arnold Press":["Delts"],"DB Lateral Raise":["Delts"],"Upright Row":["Delts"],"Rope Triceps Pushdown":["Arms"],"OH Rope Triceps Extension":["Arms"],"Incline DB Curl":["Arms"],"Skull Crushers":["Arms"],"Dips":["Arms","Chest"],"Close-Grip Bench":["Arms","Chest"],"Hammer Curl":["Arms"],"Preacher Curl":["Arms"],"Barbell Curl":["Arms"],"Safety Bar Squat":["Quads","Glutes"],"Walking Lunges":["Quads","Glutes"],"Seated Leg Extension":["Quads"],"Front Squat":["Quads"],"Hack Squat":["Quads"],"Leg Press":["Quads","Glutes"],"Bulgarian Split Squat":["Quads","Glutes"],"Romanian Deadlift":["Hamstrings","Glutes"],"Seated Leg Curl":["Hamstrings"],"Good Morning":["Hamstrings","Glutes"],"Glute Ham Raise":["Hamstrings"],"Hip Thrust":["Glutes"],"Standing Calf Raise":["Calves"],"Sumo Deadlift":["Glutes","Hamstrings"],"Conventional Deadlift":["Back","Hamstrings"],"Pallof Press":["Core"],"Cable Crunch":["Core"],"Hanging Leg Raise":["Core"],"Ab Wheel":["Core"],"45° Back Extension":["Hamstrings","Glutes"],"Seated Calf Raise":["Calves"],"Cable Hip Abduction":["Glutes"],"Farmer's Walk":["Traps","Core"],"Cable Lateral Raise":["Delts"],"Machine Shoulder Press":["Delts"],"Smith Machine Squat":["Quads","Glutes"],"Leg Press Calf Press":["Calves"],"Smith Machine Incline Press":["Chest","Delts"],"Pull-Ups":["Back"],"Seated DB Calf Raise":["Calves"],"Smith Machine Deadlift":["Glutes","Hamstrings","Quads"],"Seated DB Overhead Press":["Delts"],"Smith Machine Good Morning":["Hamstrings","Glutes"],"Parallel-Bar Dips":["Chest","Arms"],"Cable Fly":["Chest"],"Pec Deck":["Chest"],"Smith Machine Flat Press":["Chest"],"Wide-Grip Cable Row":["Back"]};
 // Weekly set targets [min,max] per muscle. Every muscle MUSCLE_MAP can produce is listed here so
 // nothing logged is silently dropped from the rollup (Traps/Calves/Core were previously untracked).
 const VOL_TARGETS={Back:[12,14],Chest:[5,7],Delts:[5,7],Traps:[4,8],Arms:[5,7],Core:[6,12],Quads:[5,7],Hamstrings:[5,7],Glutes:[5,7],Calves:[6,10]};
@@ -213,6 +213,7 @@ const RECOVERY_MAP={
 const RIR_OPTS=["0 (F)","1","1-2","2","2-3","3","3-5"];
 const REST_OPTS=[{label:"1:30",sec:90},{label:"3:00",sec:180},{label:"5:00",sec:300}];
 const SEED_WEIGHTS={
+  "Pec Deck":[50,60,70,80,90,100,110,120,130,140],
   "Incline DB Press":[100,110,120,130,140,150],
   "Chest-Supported Row":[70,75,80,82.5,85,90],
   "Seated Cable Row":[70,80,90,100,110,120,130],
@@ -272,6 +273,7 @@ const CUES={
   "Incline DB Curl":{setup:"Bench set ~45–60°, arms hanging back for a full biceps stretch.",focus:"Curl from the deep stretch keeping the upper arm still. Squeeze at the top, lower under control."},
   "Rope Triceps Pushdown":{setup:"High pulley, rope, elbows tight to the sides, slight forward lean.",focus:"Extend and spread the rope at the bottom, full triceps lockout. Keep the elbows from drifting forward."},
   "OH Rope Triceps Extension":{setup:"Face away from a high/low pulley, rope overhead, elbows framing the head.",focus:"Extend to lockout, feeling the long head stretch and contract. Keep the elbows still and pointed forward."},
+  "Pec Deck":{setup:"Seat height so the handles sit level with mid-chest. Back and head on the pad, shoulder blades down, soft fixed elbow. Set the start so your hands begin about in line with your chest, not far behind it.",focus:"Bring the upper arms together and squeeze for a beat, then return slowly. Stop the stretch before the shoulders roll forward."},
   "Cable Fly":{setup:"Standing mid-height fly. Both pulleys at SHOULDER height, D-handles, one step forward of the stack in a staggered stance, soft fixed elbow.",focus:"Hug the arms together on a wide arc, squeeze the chest at the midline. Control the stretch — don't let the shoulders roll forward."},
   "Dead Hang":{setup:"Neutral or pronated grip on the bar, let the whole body hang and the shoulders decompress.",focus:"Relax into it and breathe; optional light active-scap pulls. Grip and shoulder decompression — partial or supported is fine."},
   "Shoulder Prehab":{setup:"Band and a wall. Keep it light — this primes the cuff and scaps, it's not a working set.",focus:"Band external rotations, wall slides, scap work through a pain-free range. Slow and deliberate — quality over reps."},
@@ -873,6 +875,29 @@ if(!programs._phase21){const p=programs.list[PHASE2_ID];
     if(programs.active===PHASE2_ID)PROGRAM=p.days;}
   programs._phase21=true;save();
 }
+// v37: pec deck is a built-in chest lift. Earlier it had to be typed in, and the cardio / mobility buttons saved it without
+// weight or reps. Fold the typed names into it: real sets are all kept, and a bare "✓ Done" survives as one editable entry.
+const PEC='Pec Deck',PEC_OLD=['Pec deck machine','Pec deck'];
+function foldPecDeck(){
+  const ren=n=>PEC_OLD.includes(n)?PEC:n,bare=x=>!(x.weight||x.reps||x.duration||x.speed||x.elevation||x.hr||((x.notes||'').trim()&&x.notes!=='✓ Done'));
+  const renKeys=o=>{if(o&&typeof o==='object')PEC_OLD.forEach(n=>{if(n in o){if(!(PEC in o)||(typeof o[n]==='string'&&o[n]>o[PEC]))o[PEC]=o[n];delete o[n]}})};
+  Object.values(history).forEach(hd=>{if(!hd||typeof hd!=='object')return;
+    const old=PEC_OLD.filter(n=>Array.isArray(hd[n]));
+    if(old.length){
+      const sets=[...(Array.isArray(hd[PEC])?hd[PEC]:[]),...old.flatMap(n=>hd[n])].filter(Boolean).map(x=>{const t={...x};delete t.type;return t}),full=sets.filter(x=>!bare(x));
+      old.forEach(n=>{delete hd[n]});const keep=full.length?full:sets.slice(0,1);if(keep.length)hd[PEC]=keep}
+    renKeys(hd._days);
+    if(Array.isArray(hd._extras)&&hd._extras.some(e=>e&&PEC_OLD.includes(e.name)))
+      hd._extras=hd._extras.map(e=>PEC_OLD.includes(e.name)?{...e,name:PEC,type:'strength'}:e).filter((e,i,a)=>a.findIndex(x=>x.name===e.name&&x.day===e.day)===i)});
+  customExercises=customExercises.filter(n=>!PEC_OLD.includes(n));
+  PEC_OLD.forEach(n=>{if(Array.isArray(weightMemory[n])){weightMemory[PEC]=[...new Set([...(weightMemory[PEC]||[]),...weightMemory[n]])].sort((a,b)=>a-b).slice(-15);delete weightMemory[n]}});
+  Object.keys(exerciseOrder).forEach(k=>{if(Array.isArray(exerciseOrder[k]))exerciseOrder[k]=[...new Set(exerciseOrder[k].map(ren))]});
+  Object.values(programs.list||{}).forEach(p=>{if(!p)return;
+    Object.values(p.days||{}).forEach(c=>{if(c&&Array.isArray(c.exercises)&&c.exercises.some(e=>e&&PEC_OLD.includes(e.name)))
+      c.exercises=c.exercises.map(e=>PEC_OLD.includes(e.name)?{...e,name:PEC,type:'strength',sets:Math.max(2,e.sets||0)}:e).filter((e,i,a)=>a.findIndex(x=>x.name===e.name)===i)});
+    Object.values((p.cycle&&p.cycle.sess)||{}).forEach(x=>{if(x)renKeys(x.log)})});
+}
+if(!programs._pecDeck){foldPecDeck();programs._pecDeck=true;save()}
 // v35: apply the Dec 16 tweaks to an installed Phase 2.1 — last isolation set to failure, overhead extension in place of
 // the pushdown on Upper A, and delts + arms on the Full Body day. Edits in place: phase, cycle, saved order and history
 // are kept, and a prescription that was edited by hand is left alone. Once.
@@ -954,6 +979,37 @@ function finishDate(dn){const i=sessInfo(dn);return i?i.last:dk()}
 function setDoneDate(dn,iso){const c=progCycle();
   if(!c.done[dn]||!/^\d{4}-\d{2}-\d{2}$/.test(iso||'')||iso>isoDate(new Date()))return false;
   c.done[dn]=iso;save();return true}
+// The sets that belong to the workout on screen, as [{n:exercise, d:day they're filed under}].
+function workoutSets(dn){const d=dk(),i=sessInfo(dn),hd=history[d]||{},cfg=PROGRAM[dn];if(!cfg)return[];
+  const out=i&&i.shown?i.names.map(n=>({n,d:i.s.log[n]})):[];
+  const mine=new Set([...cfg.exercises,...(hd._extras||[]).filter(e=>!e.day||e.day===dn)].map(e=>e.name));
+  const others=new Set(Object.keys(PROGRAM).filter(k=>k!==dn).flatMap(k=>(PROGRAM[k].exercises||[]).map(e=>e.name)));
+  Object.keys(hd).forEach(n=>{if(n[0]==='_'||!Array.isArray(hd[n])||!hd[n].some(keepSet)||out.some(x=>x.n===n))return;
+    const lab=hd._days&&hd._days[n];if(lab?lab===dn:hd._day===dn&&(mine.has(n)||!others.has(n)))out.push({n,d})});
+  return out}
+// File a workout's sets under another day. All or nothing: if that day already has one of the lifts, nothing moves
+// (merging would double the sets). Returns {moved} or {clash:exercise}.
+function moveSets(dn,sets,to){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(to||'')||to>isoDate(new Date()))return{moved:0};
+  const go=sets.filter(x=>x.d!==to&&history[x.d]&&Array.isArray(history[x.d][x.n])),has=n=>{const a=(history[to]||{})[n];return Array.isArray(a)&&a.some(keepSet)};
+  const clash=go.find(x=>has(x.n));if(clash)return{moved:0,clash:clash.n};
+  if(!go.length)return{moved:0};
+  const ht=history[to]||(history[to]={_day:dn}),s=progCycle().sess[dn];if(ht._day==null)ht._day=dn;
+  go.forEach(({n,d})=>{const a=history[d][n];dropEx(d,n);ht[n]=a;
+    if(ht._day!==dn)(ht._days||(ht._days={}))[n]=dn;
+    if(s&&s.log&&s.log[n]===d)s.log[n]=to});
+  [...new Set(go.map(x=>x.d))].forEach(d=>{const hd=history[d];
+    const mv=(hd._extras||[]).filter(e=>e.day===dn||(!e.day&&go.some(x=>x.n===e.name)));
+    if(mv.length){hd._extras=hd._extras.filter(e=>!mv.includes(e));if(!hd._extras.length)delete hd._extras;
+      ht._extras=[...(ht._extras||[]),...mv.filter(e=>!(ht._extras||[]).some(x=>x.name===e.name&&x.day===e.day))]}
+    const left=Object.keys(hd).filter(k=>k[0]!=='_');
+    if(!left.length){ // nothing else was done that day: its bodyweight and recovery flag go along, unless the new day has its own
+      ['_bw','_recovery'].forEach(k=>{if(hd[k]!=null&&ht[k]==null){ht[k]=hd[k];delete hd[k]}});
+      if(!Object.keys(hd).some(k=>k!=='_day'))delete history[d];
+    }else if(hd._day===dn&&hd._days&&left.every(n=>hd._days[n])){ // only another workout's lifts remain: relabel the day as theirs
+      const lab=hd._days[left[0]];hd._day=lab;Object.keys(hd._days).forEach(n=>{if(hd._days[n]===lab)delete hd._days[n]});
+      if(!Object.keys(hd._days).length)delete hd._days}});
+  save();return{moved:go.length}}
 function startOver(dn){const c=progCycle(),i=sessInfo(dn),d=dk(),log={};
   if(i)i.names.forEach(n=>{if(i.s.log[n]===d)log[n]=d});c.sess[dn]={log};save()}
 
@@ -1386,7 +1442,7 @@ function sessBanner(dn){
   const box=(clr,txt,...btns)=>h('div',{style:{margin:'2px 2px 10px',padding:'8px 10px',background:'#0c0c1a',border:'1px solid var(--border)',borderRadius:'8px',color:clr,fontSize:'11px',fontWeight:600,lineHeight:'1.5'}},
     txt,h('div',{style:{display:'flex',gap:'8px',flexWrap:'wrap',marginTop:'7px'}},...btns));
   const btn=(t,fn)=>h('button',{class:'mini-btn',onClick:fn}, t),n=i.names.length,ex=n+' exercise'+(n===1?'':'s')+' logged';
-  if(i.done)return i.shown?null:box('var(--green)','✓ Finished '+fmtISO(i.done)+'. Log below to do it again today.',
+  if(i.done)return i.shown||d<i.first?null:box('var(--green)','✓ Finished '+fmtISO(i.done)+'. Log below to do it again today.',
     btn('See those sets',()=>{V.date=new Date(i.last+'T12:00:00');V.openEx=null;render()}));
   if(i.shown)return i.first<d?box('var(--amber)','▶ In progress since '+fmtISO(i.first)+' · '+ex+'. They stay checked off until you tap Finish, and each keeps the day you did it.',
     btn('Start over today',()=>{if(confirm('Start this workout over today? The sets you already logged stay in your history.')){startOver(dn);V.openEx=null;render()}})):null;
@@ -1394,16 +1450,31 @@ function sessBanner(dn){
     btn('✓ Finish, dated '+fmtISO(i.last),()=>{toggleWorkoutDone(dn);toast('✓ Done '+fmtISO(i.last));render()}),
     btn('Keep going',()=>{i.s.keep=true;save();V.openEx=null;render()})):null;
 }
-// "Completed on" row: changes the workout's completion date only, never the day a set is filed under.
-function doneRow(dn){
-  const iso=progCycle().done[dn],inp=h('input',{type:'date',max:isoDate(new Date()),'aria-label':'Completed on',
+// Date row under a workout. Finished: "Completed on" changes the finish date, and offers to move the sets too when they sit on
+// another day. Any other past day with sets on it (an older cycle, say): "Logged on" moves that day's workout.
+function dateRow(dn){
+  const c=progCycle(),i=sessInfo(dn),d=dk(),done=c.done[dn],here=workoutSets(dn);
+  const fin=!!done&&(i?(i.shown||!here.length):(!here.length||Math.abs(dayGap(done,d))<=CARRY_DAYS));
+  if(!fin&&!(here.length&&d<isoDate(new Date())))return null;
+  const sets=fin&&i?i.names.map(n=>({n,d:i.s.log[n]})):here,days=[...new Set(sets.map(x=>x.d))].sort(),start=fin?done:d,mv=h('div',null);
+  const offer=to=>{mv.innerHTML='';if(!sets.length||days.includes(to))return;
+    mv.appendChild(h('button',{class:'add-btn',style:{marginTop:'6px'},onClick:()=>{const r=moveSets(dn,sets,to);
+      if(r.clash){toast(fmtISO(to)+' already has '+r.clash+' · nothing moved');return}
+      if(!r.moved)return;
+      V.openEx=null;if(!workoutSets(dn).length)V.date=new Date(to+'T12:00:00');
+      toast('Moved to '+fmtISO(to));render()}},
+      'Move '+(sets.length===1?'the 1 exercise':'all '+sets.length+' exercises')+' to '+fmtISO(to)+(fin?' too':'')+' (now on '+days.map(fmtISO).join(' and ')+')'))};
+  const inp=h('input',{type:'date',max:isoDate(new Date()),'aria-label':fin?'Completed on':'Logged on',
     style:{padding:'7px 9px',background:'#111',border:'1px solid var(--border)',borderRadius:'6px',color:'#eee',fontSize:'14px',colorScheme:'dark'}});
-  inp.value=iso;
-  // Saved without a re-render: redrawing here would close the phone's date picker mid-choice.
-  inp.addEventListener('change',()=>{if(!inp.value)return;
-    if(setDoneDate(dn,inp.value))toast('Completed '+fmtISO(inp.value));else toast('Pick today or earlier')});
-  inp.addEventListener('blur',()=>{inp.value=progCycle().done[dn]||iso});
-  return h('label',{style:{display:'flex',alignItems:'center',justifyContent:'space-between',gap:'8px',margin:'10px 2px 4px',fontSize:'12px',color:'#999',fontWeight:600}},'✎ Completed on',inp);
+  inp.value=start;
+  // No re-render on change: redrawing here would close the phone's date picker mid-choice.
+  inp.addEventListener('change',()=>{const v=inp.value;if(!v)return;
+    if(v>isoDate(new Date())){toast('Pick today or earlier');return}
+    if(fin&&setDoneDate(dn,v))toast('Completed '+fmtISO(v));offer(v)});
+  inp.addEventListener('blur',()=>{if(fin)inp.value=c.done[dn]||start;else if(!inp.value||inp.value>isoDate(new Date()))inp.value=start});
+  if(fin)offer(done);
+  return h('div',{style:{margin:'10px 2px 4px'}},
+    h('label',{style:{display:'flex',alignItems:'center',justifyContent:'space-between',gap:'8px',fontSize:'12px',color:'#999',fontWeight:600}},fin?'✎ Completed on':'✎ Logged on',inp),mv);
 }
 
 function renderSession(app){
@@ -1598,7 +1669,7 @@ function renderSession(app){
 
   if(!V.reorder){
     const fd=finishDate(V.day);
-    if(wdone)list.appendChild(doneRow(V.day));
+    const dr=dateRow(V.day);if(dr)list.appendChild(dr);
     list.appendChild(h('button',{style:wdone
         ?{width:'100%',marginTop:'6px',padding:'12px',borderRadius:'10px',fontSize:'14px',fontWeight:700,cursor:'pointer',background:'#0c1a0c',color:'var(--green)',border:'1px solid #22c55e40'}
         :{width:'100%',marginTop:'6px',padding:'13px',borderRadius:'10px',fontSize:'14px',fontWeight:700,cursor:'pointer',background:'var(--green)',color:'#04120a',border:'none'},
@@ -1874,7 +1945,7 @@ function importJson(){const inp=document.createElement('input');inp.type='file';
         const inOrder=(d.programs.order||Object.keys(d.programs.list)).map(id=>idMap[id]).filter(Boolean);
         programs.order=[...new Set([...(programs.order||[]),...inOrder])].filter(id=>programs.list[id]);
         programs=sanitizePrograms(programs);PROGRAM=activeProg().days}
-      save();toast('Imported!');render()}catch{toast('Invalid file')}};r.readAsText(f)};inp.click()}
+      foldPecDeck();save();toast('Imported!');render()}catch{toast('Invalid file')}};r.readAsText(f)};inp.click()}
 // SheetJS is loaded on demand (only when exporting to Excel) to keep first paint fast.
 const XLSX_URL='https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';
 let _xlsxP=null;
