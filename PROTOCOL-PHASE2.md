@@ -1,6 +1,6 @@
 # The 3+3 Protocol · Phase 2.1
 
-*Iron Log · training reference · v34*
+*Iron Log · training reference · v35*
 
 Phase 2.1 keeps the 3+3 shape: three lifts and three cardio sessions a week, each 45 minutes or less. Phase 2 (v31–v33) came from the Aug–Nov block review. Phase 2.1 (v34, Dec 2 2026) adds changes from an outside review that Jefferson accepted. Phase 1 ([PROTOCOL.md](PROTOCOL.md)) stays in the app's program switcher, unchanged.
 
@@ -17,6 +17,16 @@ Phase 2.1 keeps the 3+3 shape: three lifts and three cardio sessions a week, eac
 | Saturday alternates threshold and Zone 2 | Week by week. The exact weeks are shown per phase in the app. |
 | Bodyweight field on each session | Pull-up load is total system weight, so bodyweight keeps it honest. It is exported as a column. |
 
+## What changed in v35 (Dec 16)
+
+| Change | Why |
+|---|---|
+| The last set of every isolation lift goes to failure: leg curl, cable fly, lateral raise, face pull, curls, triceps | With 1–2 sets per lift, effort has to carry the result. The Aug–Nov log showed RIR running generous at new weights: rows at 62.5 went 6 → 12 reps in 9 days, all logged at 1–2 RIR. |
+| Overhead rope extension replaces the pushdown on Upper A | It trains the triceps in a stretch, and one 12-week study found more growth than arms-down extensions. Use pushdowns if overhead bothers the shoulder. |
+| Full Body adds lateral raise 2, incline curl 1 and overhead extension 1 | A 2-lift week had one side-delt set and no direct arm work, and two lifts a week was the Aug–Nov average. |
+
+**Where failure stops:** squat, deadlift, split squat, leg press, presses, rows and pull-ups keep their RIR targets. Nothing goes to failure in a deload or test week, on a 🌙 recovery day, or while a shoulder or elbow is irritated.
+
 ## The week
 
 | Day | Session | Type |
@@ -32,13 +42,15 @@ Phase 2.1 keeps the 3+3 shape: three lifts and three cardio sessions a week, eac
 
 ## Sessions
 
-**Lower:** goblet squat hold · box/squat jumps 2 × 3–5 · Smith deadlift 2 × 5–6 @ RPE 7–8 · Smith squat 2 × 5–8 · Bulgarian split squat 1–2 × 8–12 (log the weight per hand) · seated leg curl 2 × 8–12 · leg press calf press 2 × 12–15 · Pallof press *(bonus)*.
+**(F)** = last set to failure.
 
-**Upper A:** shoulder prehab · pull-ups HEAVY 3 × 4–6 @ 215 total (2 RIR, 15 → 18 total reps) · Smith incline 3 × 6–8 · seated cable row (lat) 2 × 10–12 · cable fly 2 × 12–20 ⇄ cable lateral raise 2 × 12–20 · incline DB curl ⇄ rope pushdown 1 × 10–15 · dead hang *(bonus)*.
+**Lower:** goblet squat hold · box/squat jumps 2 × 3–5 · Smith deadlift 2 × 5–6 @ RPE 7–8 · Smith squat 2 × 5–8 · Bulgarian split squat 1–2 × 8–12 (log the weight per hand) · seated leg curl 2 × 8–12 **(F)** · leg press calf press 2 × 12–15 · Pallof press *(bonus)*.
 
-**Upper B:** shoulder prehab · Smith flat press 3 × 8–12 · pull-ups VOLUME 3 × 8–10 at BW (24 → 30 total reps) · wide-grip cable row 2 × 10–15 · cable fly 2 × 12–20 · leg press 2 × 8–12 · face pulls 1 × 15–20 ⇄ lateral raise 1 × 12–20 · calf press, good morning, farmer's walk, hammer curl *(bonus)*.
+**Upper A:** shoulder prehab · pull-ups HEAVY 3 × 4–6 @ 215 total (2 RIR, 15 → 18 total reps) · Smith incline 3 × 6–8 · seated cable row (lat) 2 × 10–12 · cable fly 2 × 12–20 **(F)** ⇄ cable lateral raise 2 × 12–20 **(F)** · incline DB curl **(F)** ⇄ overhead rope extension **(F)** 1 × 10–15 · dead hang *(bonus)*.
 
-**Full Body (2-lift week):** Smith squat 2 × 5–8 · Smith deadlift 2 × 5–6 · Smith incline 2 × 6–8 · pull-ups heavy 2 × 4–6 · seated leg curl 2 × 8–12 · calf press 2 × 12–15.
+**Upper B:** shoulder prehab · Smith flat press 3 × 8–12 · pull-ups VOLUME 3 × 8–10 at BW (24 → 30 total reps) · wide-grip cable row 2 × 10–15 · cable fly 2 × 12–20 **(F)** · leg press 2 × 8–12 · face pulls 1 × 15–20 **(F)** ⇄ lateral raise 1 × 12–20 **(F)** · calf press, good morning, farmer's walk, hammer curl **(F)** *(bonus)*.
+
+**Full Body (2-lift week):** Smith squat 2 × 5–8 · Smith deadlift 2 × 5–6 · Smith incline 2 × 6–8 · pull-ups heavy 2 × 4–6 · seated leg curl 2 × 8–12 **(F)** · calf press 2 × 12–15 · lateral raise 2 × 12–20 **(F)** ⇄ incline DB curl 1 × 10–15 **(F)**, then overhead rope extension 1 × 10–15 **(F)**.
 
 ## Phases
 
@@ -59,5 +71,5 @@ Phase 2.1 keeps the 3+3 shape: three lifts and three cardio sessions a week, eac
 |---|:-:|:-:|
 | Chest | 10 | 7 |
 | Back | 10 | 7 |
-| Side delts | 3 | 1 |
-| Arms (direct) | 2 | 0 |
+| Side delts | 3 | 3 |
+| Arms (direct) | 2 | 2 |

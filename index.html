@@ -131,7 +131,7 @@ textarea.inp{font:14px -apple-system,sans-serif;resize:vertical}
 <body>
 <div id="app"></div>
 <script>
-const APP_VERSION='v34'; // shown in the header + settings panel. Keep in sync with CACHE in sw.js.
+const APP_VERSION='v35'; // shown in the header + settings panel. Keep in sync with CACHE in sw.js.
 const DEFAULT_WORKOUTS = {
   "Day 1 - Zone 2 + Arms/Delts": {
     color:"#2563eb",icon:"🫁",exercises:[
@@ -752,26 +752,31 @@ const P2_Z2='30–40 min · Zone 2 ≈ 60–70% HRmax (log avg HR; if it reads l
 //  • Interval ramp reaches 4-min reps by week 5 and the full 4×4 by week 6; a skipped week repeats.
 //  • Saturday alternates threshold / Zone 2 week to week.
 //  • Bodyweight is logged per session (pull-up load = bodyweight + added).
+// v35: the last set of each isolation lift goes to failure in Establish / Build / Peak only. Deload and test weeks
+// run one set, so they carry their own text here (otherwise "last set to failure" would land on a deload set).
+const p2Iso=tail=>Object.fromEntries([['Seated Leg Curl','8–12'],['Cable Fly','12–20'],['Cable Lateral Raise','12–20'],['Face Pulls','15–20'],
+  ['Incline DB Curl','10–15'],['OH Rope Triceps Extension','10–15']].map(([n,r])=>[n,'1 × '+r+' | '+tail]));
+const P2_ISO_DELOAD=p2Iso('3–4 RIR · deload, no failure'),P2_ISO_TEST=p2Iso('1–2 RIR · one crisp set, no failure');
 const P2_BLOCK_RX={
   establish:{'VO2 Intervals':'Wk 1: 6 × [1 min hard / 1 min easy] · Wk 2: 5 × [2 min / 2 min] · Wk 3: 4 × [3 min / 2 min] — RPE 8–9 · 8 min w-up, 5 min cd · skipped a week? repeat it, don\'t advance',
     'Threshold Run':'Wk 2 only: 8 min w-up · 2 × 10 min @ RPE 7–8 (2 min easy between) · 5 min cd. Wk 1 & 3 → do Endurance instead',
     'Zone 2 Endurance':'Wk 1 & 3: 40–45 min very easy Z2 (Wk 2 → Threshold instead) · log avg HR'},
-  deload1:{'VO2 Intervals':'Deload: 3 × [2 min hard / 2 min easy] · ~22 min','Threshold Run':'Deload → 30 min easy Zone 2 (skip threshold)','Zone 2 Endurance':'Deload → 30 min easy Zone 2'},
+  deload1:{...P2_ISO_DELOAD,'VO2 Intervals':'Deload: 3 × [2 min hard / 2 min easy] · ~22 min','Threshold Run':'Deload → 30 min easy Zone 2 (skip threshold)','Zone 2 Endurance':'Deload → 30 min easy Zone 2'},
   build:{'VO2 Intervals':'Wk 5: 3 × [4 min hard / 3 min easy] · Wk 6–7: 4 × [4 min / 3 min] (the 4×4, ~38 min) · RPE 8–9 · skipped a week? repeat it',
     'Threshold Run':'Wk 5 & 7: 8 min w-up · 20–25 min @ RPE 7–8 · 5 min cd. Wk 6 → do Endurance instead',
     'Zone 2 Endurance':'Wk 6: 40–45 min very easy Z2 (Wk 5 & 7 → Threshold instead) · log avg HR'},
-  deload2:{'VO2 Intervals':'Deload: 3 × [2 min hard / 2 min easy] · ~22 min','Threshold Run':'Deload → 30 min easy Zone 2 (skip threshold)','Zone 2 Endurance':'Deload → 30 min easy Zone 2'},
+  deload2:{...P2_ISO_DELOAD,'VO2 Intervals':'Deload: 3 × [2 min hard / 2 min easy] · ~22 min','Threshold Run':'Deload → 30 min easy Zone 2 (skip threshold)','Zone 2 Endurance':'Deload → 30 min easy Zone 2'},
   peak:{'VO2 Intervals':'4 × [4 min hard @ RPE 8–9 / 3 min easy] · 7–8 min w-up · cd (~38 min) · crisp, even pacing',
     'Threshold Run':'Wk 9 & 11: 8 min w-up · 20–25 min @ RPE 7–8 · 5 min cd. Wk 10 → do Endurance instead',
     'Zone 2 Endurance':'Wk 10: 40–45 min very easy Z2 (Wk 9 & 11 → Threshold instead) · log avg HR'},
-  test:{'VO2 Intervals':'2 × 4 min @ RPE 8–9 early in the week · then easy aerobic only','Threshold Run':'RETEST: 20 min @ RPE 7–8 — log speed + avg HR (Aug ref: 8.3 mph)','Zone 2 Cardio':'25–35 min very easy','Zone 2 Endurance':'30–40 min very easy Z2'},
+  test:{...P2_ISO_TEST,'VO2 Intervals':'2 × 4 min @ RPE 8–9 early in the week · then easy aerobic only','Threshold Run':'RETEST: 20 min @ RPE 7–8 — log speed + avg HR (Aug ref: 8.3 mph)','Zone 2 Cardio':'25–35 min very easy','Zone 2 Endurance':'30–40 min very easy Z2'},
 };
 const PHASE2_BLOCK_NOTES={
-  establish:'Re-establish loads · ~2 RIR · intervals ramp 1 → 2 → 3 min · Sat: Z2 / threshold / Z2 · 2-lift week = Full Body + Upper B',
+  establish:'Re-establish loads · big lifts ~2 RIR, last isolation set to failure · intervals ramp 1 → 2 → 3 min · Sat: Z2 / threshold / Z2 · 2-lift week = Full Body + Upper B',
   deload1:'One working set · ~3–4 RIR · no bonus · keep the cardio short — a half week, not a zero week (skip if wk 3 was already cut short)',
-  build:'Double progression (reps → load → RIR, ~1–2 RIR) · pull-ups by total reps · 3×4 then the 4×4 · Sat: threshold / Z2 / threshold',
+  build:'Double progression (reps → load → RIR, ~1–2 RIR) · last isolation set to failure · pull-ups by total reps · 3×4 then the 4×4 · Sat: threshold / Z2 / threshold',
   deload2:'One working set · ~3–4 RIR · no bonus · put it on a travel/holiday week',
-  peak:'Same volume as Build; last main-lift set ~1 RIR, no failed reps · 4×4 every week · Sat: threshold / Z2 / threshold',
+  peak:'Same volume as Build; last main-lift set ~1 RIR, no failed reps on the big lifts; last isolation set to failure · 4×4 every week · Sat: threshold / Z2 / threshold',
   test:'One crisp set · no bonus · retest: pull-ups @ 210 total, threshold pace, e1RMs, Apple VO₂max vs 53.3',
 };
 const P2_PREHAB={name:'Shoulder Prehab',rx:'band ER ×12–15 · wall slide ×8–10 · scap ×5–8 (~3 min)',type:'mobility',sets:1};
@@ -793,7 +798,7 @@ const PHASE2_PROGRAM={name:'3+3 Phase 2.1',
       {name:'Smith Machine Deadlift',rx:'2 × 5–6 | RPE 7–8 · rest 2.5–3 min · bar over mid-foot · start ~245, +5 lb when both sets hit 6',type:'strength',sets:2},
       {name:'Smith Machine Squat',rx:'2 × 5–8 | 1–2 RIR · rest 2.5–3 min · move to 210–215 (205 × 8 done)',type:'strength',sets:2},
       {name:'Bulgarian Split Squat',rx:'1–2 × 8–12/leg | 1–2 RIR · log the weight PER HAND · 2nd set if time',type:'strength',sets:1},
-      {name:'Seated Leg Curl',rx:'2 × 8–12 | 0–2 RIR · add load (125 × 11 done)',type:'strength',sets:2},
+      {name:'Seated Leg Curl',rx:'2 × 8–12 | 1–2 RIR, last set to FAILURE · add load (125 × 11 done)',rxLite:'1 × 8–12 | 3–4 RIR · no failure today',type:'strength',sets:2},
       {name:'Leg Press Calf Press',rx:'2 × 12–15 · full stretch, pause both ends',type:'strength',sets:2},
       {name:'Pallof Press',rx:'1–2 × 10–12/side | bonus (band/cable)',type:'strength',sets:1,bonus:true}]},
     'P2-2 - Zone 2':{color:'#059669',icon:'🫁',exercises:[
@@ -803,10 +808,10 @@ const PHASE2_PROGRAM={name:'3+3 Phase 2.1',
       {name:'Pull-Ups',rx:'HEAVY · 3 × 4–6 @ 215 total (BW + ~25) | 2 RIR · rest 3–4 min · goal 15 → 18 TOTAL reps, then +5 lb · no momentum reps',type:'strength',sets:3},
       {name:'Smith Machine Incline Press',rx:'3 × 6–8 | 1–2 RIR · rest 2–3 min · bench 20–30° · start 155–160',type:'strength',sets:3},
       {name:'Seated Cable Row',rx:'LAT ROW · 2 × 10–12 | 1–2 RIR · neutral V-handle, elbows tight, pull to the waist',type:'strength',sets:2},
-      {name:'Cable Fly',rx:'2 × 12–20 | 1–2 RIR · superset with lateral raise · standing mid-height fly, pulleys at SHOULDER height',type:'strength',sets:2},
-      {name:'Cable Lateral Raise',rx:'2 × 12–20 | 0–2 RIR · superset with fly · single-arm, pulley at LOWEST notch, cable behind the body',type:'strength',sets:2},
-      {name:'Incline DB Curl',rx:'1 × 10–15 | 1–2 RIR · superset with pushdown · 2nd set if time',type:'strength',sets:1},
-      {name:'Rope Triceps Pushdown',rx:'1 × 10–15 | 1–2 RIR · superset with curl · 2nd set if time',type:'strength',sets:1},
+      {name:'Cable Fly',rx:'2 × 12–20 | 1–2 RIR, last set to FAILURE · superset with lateral raise · standing mid-height fly, pulleys at SHOULDER height',rxLite:'1 × 12–20 | 3–4 RIR · no failure today',type:'strength',sets:2},
+      {name:'Cable Lateral Raise',rx:'2 × 12–20 | 1–2 RIR, last set to FAILURE · superset with fly · single-arm, pulley at LOWEST notch, cable behind the body',rxLite:'1 × 12–20 | 3–4 RIR · no failure today',type:'strength',sets:2},
+      {name:'Incline DB Curl',rx:'1 × 10–15 | last set to FAILURE · superset with triceps · 2nd set if time',rxLite:'1 × 10–15 | 3–4 RIR · no failure today',type:'strength',sets:1},
+      {name:'OH Rope Triceps Extension',rx:'1 × 10–15 | last set to FAILURE · superset with curl · 2nd set if time · use pushdowns if overhead bothers the shoulder',rxLite:'1 × 10–15 | 3–4 RIR · no failure today',type:'strength',sets:1},
       {name:'Dead Hang',rx:'1–2 × 30–60s · decompression + grip · bonus',type:'mobility',sets:1,bonus:true}]},
     'P2-4 - Intervals':{color:'#dc2626',icon:'💨',exercises:[
       {name:'VO2 Intervals',rx:'See phase · RPE 8–9 hard reps · log rep speed + avg HR · +0.1–0.2 mph when every rep holds pace and the last stays RPE 8–9 (or add 1% grade any time)',type:'cardio',sets:1}]},
@@ -815,14 +820,14 @@ const PHASE2_PROGRAM={name:'3+3 Phase 2.1',
       {name:'Smith Machine Flat Press',rx:'3 × 8–12 | 1–2 RIR · rest 2–3 min · CHEST FIRST, fresh · flat bench, bar to mid/lower chest',type:'strength',sets:3},
       {name:'Pull-Ups',rx:'VOLUME · 3 × 8–10 @ bodyweight | 1–2 RIR · rest 2–3 min · goal 24 → 30 TOTAL reps, then +2.5–5 lb · if set 3 < 8 clean, use 6–10',type:'strength',sets:3},
       {name:'Wide-Grip Cable Row',rx:'UPPER-BACK ROW · 2 × 10–15 | 1–2 RIR · wide bar, elbows ~45° out, pull to upper abs / lower chest',type:'strength',sets:2},
-      {name:'Cable Fly',rx:'2 × 12–20 | 1–2 RIR · standing mid-height fly, pulleys at SHOULDER height',type:'strength',sets:2},
+      {name:'Cable Fly',rx:'2 × 12–20 | 1–2 RIR, last set to FAILURE · standing mid-height fly, pulleys at SHOULDER height',rxLite:'1 × 12–20 | 3–4 RIR · no failure today',type:'strength',sets:2},
       {name:'Leg Press',rx:'2 × 8–12 | 1–2 RIR (secondary legs)',type:'strength',sets:2},
-      {name:'Face Pulls',rx:'1 × 15–20 | 1–2 RIR · superset with lateral raise',type:'strength',sets:1},
-      {name:'Cable Lateral Raise',rx:'1 × 12–20 | 0–2 RIR · superset with face pulls · single-arm, LOWEST notch, cable behind the body',type:'strength',sets:1},
+      {name:'Face Pulls',rx:'1 × 15–20 | to FAILURE · superset with lateral raise',rxLite:'1 × 15–20 | 3–4 RIR · no failure today',type:'strength',sets:1},
+      {name:'Cable Lateral Raise',rx:'1 × 12–20 | to FAILURE · superset with face pulls · single-arm, LOWEST notch, cable behind the body',rxLite:'1 × 12–20 | 3–4 RIR · no failure today',type:'strength',sets:1},
       {name:'Leg Press Calf Press',rx:'2 × 12–15 · bonus · straight after leg press, same machine',type:'strength',sets:2,bonus:true},
       {name:'Smith Machine Good Morning',rx:'2 × 8–12 | 2 RIR · bonus · 2–3s descent, never to failure',type:'strength',sets:2,bonus:true},
       {name:"Farmer's Walk",rx:'2 × 40m · bonus · 140 → 150 lb',type:'strength',sets:2,bonus:true},
-      {name:'Hammer Curl',rx:'1–2 × 10–15 | 1–2 RIR · bonus',type:'strength',sets:1,bonus:true}]},
+      {name:'Hammer Curl',rx:'1–2 × 10–15 | last set to FAILURE · bonus',rxLite:'1 × 10–15 | 3–4 RIR · no failure today',type:'strength',sets:1,bonus:true}]},
     'P2-6 - Threshold':{color:'#ea580c',icon:'🔥',exercises:[
       {name:'Threshold Run',rx:'Alternates with Endurance week to week — see phase · RPE 7–8 · log speed + avg HR',type:'cardio',sets:1}]},
     'P2-6 - Endurance':{color:'#16a34a',icon:'🏃',exercises:[
@@ -834,8 +839,11 @@ const PHASE2_PROGRAM={name:'3+3 Phase 2.1',
       {name:'Smith Machine Deadlift',rx:'2 × 5–6 | RPE 7–8 · rest 2.5–3 min',type:'strength',sets:2},
       {name:'Smith Machine Incline Press',rx:'2 × 6–8 | 1–2 RIR · rest 2–3 min',type:'strength',sets:2},
       {name:'Pull-Ups',rx:'HEAVY · 2 × 4–6 @ 215 total | 2 RIR · rest 3 min',type:'strength',sets:2},
-      {name:'Seated Leg Curl',rx:'2 × 8–12 | 1–2 RIR · superset with calf press if the setup allows',type:'strength',sets:2},
-      {name:'Leg Press Calf Press',rx:'2 × 12–15',type:'strength',sets:2}]},
+      {name:'Seated Leg Curl',rx:'2 × 8–12 | 1–2 RIR, last set to FAILURE · superset with calf press if the setup allows',rxLite:'1 × 8–12 | 3–4 RIR · no failure today',type:'strength',sets:2},
+      {name:'Leg Press Calf Press',rx:'2 × 12–15',type:'strength',sets:2},
+      {name:'Cable Lateral Raise',rx:'2 × 12–20 | 1–2 RIR, last set to FAILURE · superset: set 1 with curls, set 2 with triceps · single-arm, LOWEST notch, cable behind the body',rxLite:'1 × 12–20 | 3–4 RIR · no failure today',type:'strength',sets:2},
+      {name:'Incline DB Curl',rx:'1 × 10–15 | to FAILURE · superset with lateral raise set 1',rxLite:'1 × 10–15 | 3–4 RIR · no failure today',type:'strength',sets:1},
+      {name:'OH Rope Triceps Extension',rx:'1 × 10–15 | to FAILURE · superset with lateral raise set 2 · use pushdowns if overhead bothers the shoulder',rxLite:'1 × 10–15 | 3–4 RIR · no failure today',type:'strength',sets:1}]},
   }};
 // Seed Phase 2 once and make it the active program (the Phase 1 3+3 stays in the switcher, untouched).
 // Won't re-add if the user deletes it.
@@ -864,6 +872,32 @@ if(!programs._phase21){const p=programs.list[PHASE2_ID];
     Object.keys(exerciseOrder).forEach(k=>{if(k.indexOf('P2-')===0)delete exerciseOrder[k]});
     if(programs.active===PHASE2_ID)PROGRAM=p.days;}
   programs._phase21=true;save();
+}
+// v35: apply the Dec 16 tweaks to an installed Phase 2.1 — last isolation set to failure, overhead extension in place of
+// the pushdown on Upper A, and delts + arms on the Full Body day. Edits in place: phase, cycle, saved order and history
+// are kept, and a prescription that was edited by hand is left alone. Once.
+if(!programs._phase21v35){const p=programs.list[PHASE2_ID];
+  if(p&&p.days){
+    const N=JSON.parse(JSON.stringify(PHASE2_PROGRAM)),list=(P,k)=>{const d=P.days[k];return d&&Array.isArray(d.exercises)?d.exercises:[]};
+    const OLD=[["P2-1 - Lower", "Seated Leg Curl", "2 × 8–12 | 0–2 RIR · add load (125 × 11 done)"],
+      ["P2-3 - Upper A", "Cable Fly", "2 × 12–20 | 1–2 RIR · superset with lateral raise · standing mid-height fly, pulleys at SHOULDER height"],
+      ["P2-3 - Upper A", "Cable Lateral Raise", "2 × 12–20 | 0–2 RIR · superset with fly · single-arm, pulley at LOWEST notch, cable behind the body"],
+      ["P2-3 - Upper A", "Incline DB Curl", "1 × 10–15 | 1–2 RIR · superset with pushdown · 2nd set if time"],
+      ["P2-5 - Upper B", "Cable Fly", "2 × 12–20 | 1–2 RIR · standing mid-height fly, pulleys at SHOULDER height"],
+      ["P2-5 - Upper B", "Face Pulls", "1 × 15–20 | 1–2 RIR · superset with lateral raise"],
+      ["P2-5 - Upper B", "Cable Lateral Raise", "1 × 12–20 | 0–2 RIR · superset with face pulls · single-arm, LOWEST notch, cable behind the body"],
+      ["P2-5 - Upper B", "Hammer Curl", "1–2 × 10–15 | 1–2 RIR · bonus"],
+      ["P2-X - Full Body (2-lift wk)", "Seated Leg Curl", "2 × 8–12 | 1–2 RIR · superset with calf press if the setup allows"]];
+    OLD.forEach(([k,n,rx])=>{const e=list(p,k).find(x=>x.name===n),w=list(N,k).find(x=>x.name===n);
+      if(e&&w&&e.rx===rx){e.rx=w.rx;if(!e.rxLite)e.rxLite=w.rxLite}});
+    const A='P2-3 - Upper A',TRI='Rope Triceps Pushdown',OH='OH Rope Triceps Extension',ua=list(p,A),i=ua.findIndex(x=>x.name===TRI);
+    if(i>=0&&!ua.some(x=>x.name===OH)){ua[i]=list(N,A).find(x=>x.name===OH);
+      const o=exerciseOrder[A];if(Array.isArray(o)){const j=o.indexOf(TRI);if(j>=0)o[j]=OH}}
+    const X='P2-X - Full Body (2-lift wk)',fb=list(p,X);
+    if(fb.length)['Cable Lateral Raise','Incline DB Curl',OH].forEach(n=>{if(!fb.some(x=>x.name===n))fb.push(list(N,X).find(x=>x.name===n))});
+    (p.blocks||[]).forEach(b=>{const w=N.blocks.find(x=>x.id===b.id);if(w){b.rx=w.rx;b.note=w.note}});
+  }
+  programs._phase21v35=true;save();
 }
 
 // ─── STATE ───
